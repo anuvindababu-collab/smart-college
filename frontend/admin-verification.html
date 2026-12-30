@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College | Admin Verification</title>
+    <meta name="description" content="Review completed maintenance work before closing the complaint.">
+    <link rel="stylesheet" href="theme.css">
+
+<style>
+/* ================= PAGE-SPECIFIC STYLES ================= */
+
+/* MAIN WRAPPER */
+.main {
+    max-width: 950px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.topbar-left h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.topbar-left p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.back-link {
+    color: var(--emerald);
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.back-link:hover {
+    color: var(--lime);
+}
+
+/* COMPLAINT CARD */
+.complaint-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 32px;
+}
+
+/* HEADER */
+.complaint-header {
+    padding: 32px;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.complaint-id {
+    display: inline-flex;
+    align-items: center;
+    background: var(--lime-soft);
+    color: var(--emerald);
+    border: 1px solid var(--green-border);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    margin-bottom: 12px;
+}
+
+.complaint-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+}
+
+/* BADGES */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    border: 1px solid transparent;
+    text-transform: uppercase;
+}
+
+.badge.assigned { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+.badge.progress, .badge.in_progress { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+.badge.completed, .badge.closed { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+.badge.submitted { background: var(--slate); color: white; border-color: var(--text-muted); }
+.badge.verification { background: #f0e6fa; color: #7a3bbb; border-color: #d1bced; }
+
+/* DETAILS GRID */
+.details-body {
+    padding: 32px;
+}
+
+.grid-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.detail-group {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: var(--radius-sm);
+}
+
+.detail-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.detail-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+}
+
+.detail-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.detail-value.description {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.remarks-box {
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    color: var(--forest-deep);
+    font-style: italic;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ACTION SECTION */
+.action-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    padding: 32px;
+}
+
+.action-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 24px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    resize: vertical;
+    transition: all 0.25s var(--ease);
+    margin-bottom: 16px;
+}
+
+textarea:focus {
+    border-color: var(--lime);
+    background: var(--card);
+    box-shadow: 0 0 0 3px rgba(124, 207, 78, 0.1);
+}
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--border) !important;
+    color: var(--text-muted) !important;
+}
+
+.verify-btn {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border: 1px solid var(--blue-border);
+}
+
+.verify-btn:hover:not(:disabled) {
+    background: var(--blue);
+    color: white;
+}
+
+.close-btn {
+    background: linear-gradient(135deg, var(--lime), #55b830);
+    color: var(--forest-deep);
+}
+
+.close-btn:hover:not(:disabled) {
+    box-shadow: 0 6px 15px rgba(124, 207, 78, 0.2);
+    transform: translateY(-1px);
+}
+
+.message {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+}
+
+.message.success {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+    display: block;
+}
+
+.message.error {
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+    display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+    .grid-details { grid-template-columns: 1fr; }
+    .complaint-header, .details-body, .action-card { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MOBILE TOGGLE -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">SC</div>
+        <div>
+            <div class="brand-name">Smart College</div>
+            <div class="brand-tag">ADMIN CONTROL CENTER</div>
+        </div>
+    </div>
+
+    <div class="nav-group-label">Menu</div>
+
+    <nav class="nav">
+        <a href="admin-dashboard.html" class="nav-link">
+            <span class="ic">⌂</span> Dashboard
+        </a>
+        <a href="admin-complaints.html" class="nav-link active">
+            <span class="ic">◈</span> Complaints
+        </a>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-link logout">
+                <span class="ic">🚪</span> Logout
+            </a>
+        </div>
+    </nav>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+    <div class="topbar animate-in">
+        <div class="topbar-left">
+            <h1>Admin Verification</h1>
+            <p>Review completed maintenance work before closing the complaint.</p>
+        </div>
+
+        <a href="admin-complaints.html" class="back-link">
+            ← Back to Complaints
+        </a>
+    </div>
+
+    <div class="complaint-card animate-in animate-in-delay-1" id="complaintCard">
+        <div style="padding: 40px; text-align: center; color: var(--text-muted); font-weight: 600;">
+            Loading complaint details...
+        </div>
+    </div>
+
+    <div class="action-card animate-in animate-in-delay-2">
+        <h3>Admin Verification Action</h3>
+        
+        <div class="detail-label" style="margin-bottom:12px;">Admin Remarks</div>
+        <textarea id="remarks" placeholder="Enter verification or closing remarks..."></textarea>
+
+        <div class="button-row">
+            <button id="verifyButton" class="btn verify-btn" onclick="verifyComplaint()">
+                Mark as Verified
+            </button>
+
+            <button id="closeButton" class="btn close-btn" onclick="closeComplaint()">
+                Close Complaint
+            </button>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+</main>
+
+<script>
+    /* MOBILE SIDEBAR */
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+        });
+    }
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const complaintId = params.get("id");
+
+    function getBadgeClass(value) {
+        if (!value) return "neutral";
+        const normalized = String(value).toLowerCase().replace(/[\s_-]/g, "");
+        if (normalized === "high" || normalized === "critical") return "high";
+        if (normalized === "medium") return "medium";
+        if (normalized === "low") return "low";
+        return "neutral";
+    }
+
+    if (!complaintId) {
+        showMessage("Complaint ID not provided.", "error");
+    } else {
+        loadComplaint();
+    }
+
+    async function loadComplaint() {
+        const card = document.getElementById("complaintCard");
+        try {
+            const response = await fetch(`http://localhost:8080/api/complaints/${complaintId}`);
+            
+            if (!response.ok) {
+                throw new Error("Complaint not found");
+            }
+
+            const complaint = await response.json();
+            
+            let statusClass = (complaint.status || "").toLowerCase();
+            let priorityClass = getBadgeClass(complaint.priority);
+            let severityClass = getBadgeClass(complaint.severity);
+
+            let staffRemarksHTML = complaint.staffRemarks ? 
+                `<div class="remarks-box">${escapeHtml(complaint.staffRemarks)}</div>` : 
+                `<div class="detail-value description">No remarks provided by staff.</div>`;
+
+            card.innerHTML = `
+                <div class="complaint-header">
+                    <div>
+                        <div class="complaint-id">COMPLAINT #${complaint.complaintId}</div>
+                        <div class="complaint-title">${escapeHtml(complaint.title)}</div>
+                    </div>
+                    <div class="badge ${statusClass}">${escapeHtml(complaint.status)}</div>
+                </div>
+
+                <div class="details-body">
+                    <div class="grid-details">
+                        <div class="detail-group full-width">
+                            <div class="detail-label">Description</div>
+                            <div class="detail-value description">${escapeHtml(complaint.description)}</div>
+                        </div>
+
+                        <div class="detail-group">
+                            <div class="detail-label">Severity</div>
+                            <div class="detail-value"><span class="badge ${severityClass}" style="background:var(--card);border-color:var(--border);color:inherit;">${escapeHtml(complaint.severity)}</span></div>
+                        </div>
+
+                        <div class="detail-group">
+                            <div class="detail-label">Priority</div>
+                            <div class="detail-value"><span class="badge ${priorityClass}" style="background:var(--card);border-color:var(--border);color:inherit;">${escapeHtml(complaint.priority)}</span></div>
+                        </div>
+
+                        <div class="detail-group">
+                            <div class="detail-label">Assigned Staff ID</div>
+                            <div class="detail-value">${complaint.assignedStaffId || "Not assigned"}</div>
+                        </div>
+                        
+                        <div class="detail-group">
+                            <div class="detail-label">Facility ID</div>
+                            <div class="detail-value">${complaint.facilityId || "—"}</div>
+                        </div>
+
+                        <div class="detail-group full-width">
+                            <div class="detail-label">Maintenance Staff Remarks</div>
+                            ${staffRemarksHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            updateButtons(complaint.status);
+
+        } catch (error) {
+            console.error(error);
+            card.innerHTML = `<div class="message error" style="display:block;margin:32px;">Unable to load complaint details.</div>`;
+        }
+    }
+
+    async function verifyComplaint() {
+        const remarks = document.getElementById("remarks").value;
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/complaints/${complaintId}/verify`,
+                {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        remarks: remarks,
+                        changedBy: localStorage.getItem("userId")
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.message || "Failed to verify.");
+            }
+
+            showMessage("Complaint successfully moved to VERIFICATION.", "success");
+            loadComplaint();
+
+        } catch (error) {
+            showMessage(error.message || "Verification failed.", "error");
+        }
+    }
+
+    async function closeComplaint() {
+        const remarks = document.getElementById("remarks").value;
+
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/complaints/${complaintId}/close`,
+                {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        remarks: remarks,
+                        changedBy: localStorage.getItem("userId")
+                    })
+                }
+            );
+
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.message || "Failed to close.");
+            }
+
+            showMessage("Complaint successfully CLOSED.", "success");
+            loadComplaint();
+
+        } catch (error) {
+            showMessage(error.message || "Closing complaint failed.", "error");
+        }
+    }
+
+    function updateButtons(status) {
+        const verifyButton = document.getElementById("verifyButton");
+        const closeButton = document.getElementById("closeButton");
+
+        verifyButton.disabled = status !== "COMPLETED";
+        closeButton.disabled = status !== "VERIFICATION";
+    }
+
+    function showMessage(text, type) {
+        const message = document.getElementById("message");
+        message.textContent = text;
+        message.className = `message ${type}`;
+        message.style.display = "block";
+    }
+
+    function escapeHtml(text) {
+        if (text === null || text === undefined) return "";
+        return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+</script>
+
+</body>
+</html>

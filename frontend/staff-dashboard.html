@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College | Staff Dashboard</title>
+    <meta name="description" content="Maintenance staff dashboard for managing assigned tasks.">
+    <link rel="stylesheet" href="theme.css">
+
+<style>
+/* ================= PAGE-SPECIFIC STYLES ================= */
+
+/* MAIN WRAPPER */
+.main {
+    max-width: 1200px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.welcome p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.welcome strong {
+    color: var(--emerald);
+}
+
+.logout-btn {
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+}
+
+.logout-btn:hover {
+    background: var(--red);
+    color: white;
+}
+
+/* STATS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s var(--ease);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--lime-soft);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(124, 207, 78, 0.05);
+    pointer-events: none;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+}
+
+/* TABLE SECTION */
+.table-panel {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.table-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-alt);
+}
+
+.table-header h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 10px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-weight: 800;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+tbody tr {
+    transition: background 0.2s var(--ease);
+}
+
+tbody tr:hover {
+    background: var(--bg-alt);
+}
+
+/* BADGES */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+.badge.assigned { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+.badge.progress { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+.badge.in_progress { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+.badge.completed { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+
+.badge.high, .badge.critical { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+.badge.medium { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+.badge.low { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+
+/* ACTION BUTTON */
+.action-btn {
+    background: var(--lime-soft);
+    color: var(--emerald);
+    border: 1px solid var(--green-border);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+}
+
+.action-btn:hover {
+    background: var(--lime);
+    color: var(--forest-deep);
+}
+
+/* EMPTY STATE */
+.empty {
+    text-align: center;
+    padding: 60px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .stats { grid-template-columns: 1fr; }
+    .topbar { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MOBILE TOGGLE -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">SC</div>
+        <div>
+            <div class="brand-name">Smart College</div>
+            <div class="brand-tag">MAINTENANCE PORTAL</div>
+        </div>
+    </div>
+
+    <div class="nav-group-label">Menu</div>
+
+    <nav class="nav">
+        <a href="staff-dashboard.html" class="nav-link active">
+            <span class="ic">⌂</span> My Dashboard
+        </a>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-link logout" onclick="logout()">
+                <span class="ic">🚪</span> Logout
+            </a>
+        </div>
+    </nav>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+    <div class="topbar animate-in">
+        <div class="welcome">
+            <h1>Staff Dashboard</h1>
+            <p>Welcome back, <strong id="staffName">Maintenance Staff</strong>. View and manage your assigned tasks.</p>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+    </div>
+
+    <div class="stats animate-in animate-in-delay-1">
+        <div class="stat-card">
+            <div class="stat-label">Total Assigned</div>
+            <div class="stat-value" id="totalCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">In Progress</div>
+            <div class="stat-value" id="progressCount" style="color:var(--amber)">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value" id="completedCount" style="color:var(--green)">0</div>
+        </div>
+    </div>
+
+    <div class="table-panel animate-in animate-in-delay-2">
+        <div class="table-header">
+            <h2>My Assigned Complaints</h2>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Severity</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="complaintTable">
+                    <tr>
+                        <td colspan="6" class="empty">Loading assigned complaints...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    /* MOBILE SIDEBAR */
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+        });
+    }
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        });
+    }
+
+    /* AUTH AND STAFF ID */
+    const storedUserId = localStorage.getItem("userId");
+    const storedName = localStorage.getItem("name");
+    
+    // Fallback to 8 if not found to prevent breaking old implementation
+    const staffId = storedUserId || 8; 
+
+    if (storedName) {
+        document.getElementById("staffName").textContent = storedName;
+    }
+
+    /* LOAD COMPLAINTS */
+    async function loadComplaints() {
+        const table = document.getElementById("complaintTable");
+        
+        try {
+            const response = await fetch(`http://localhost:8080/api/complaints/staff/${staffId}`);
+
+            if (!response.ok) {
+                throw new Error("Unable to load complaints");
+            }
+
+            const complaints = await response.json();
+            
+            document.getElementById("totalCount").textContent = complaints.length;
+
+            let progress = 0;
+            let completed = 0;
+
+            complaints.forEach(complaint => {
+                if (complaint.status === "IN_PROGRESS") { progress++; }
+                if (complaint.status === "COMPLETED") { completed++; }
+            });
+
+            document.getElementById("progressCount").textContent = progress;
+            document.getElementById("completedCount").textContent = completed;
+
+            if (complaints.length === 0) {
+                table.innerHTML = `<tr><td colspan="6" class="empty">No complaints currently assigned to you.</td></tr>`;
+                return;
+            }
+
+            table.innerHTML = "";
+
+            complaints.forEach(complaint => {
+                let statusClass = "assigned";
+                if (complaint.status === "IN_PROGRESS") { statusClass = "progress"; }
+                if (complaint.status === "COMPLETED") { statusClass = "completed"; }
+                
+                let priorityClass = (complaint.priority || "LOW").toLowerCase();
+                let severityClass = (complaint.severity || "LOW").toLowerCase();
+
+                table.innerHTML += `
+                    <tr>
+                        <td><strong>#${complaint.complaintId}</strong></td>
+                        <td><strong>${escapeHtml(complaint.title)}</strong></td>
+                        <td><span class="badge ${severityClass}">${escapeHtml(complaint.severity)}</span></td>
+                        <td><span class="badge ${priorityClass}">${escapeHtml(complaint.priority)}</span></td>
+                        <td><span class="badge ${statusClass}">${escapeHtml(complaint.status)}</span></td>
+                        <td>
+                            <button class="action-btn" onclick="viewComplaint(${complaint.complaintId})">
+                                View Details
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+        } catch (error) {
+            console.error(error);
+            table.innerHTML = `<tr><td colspan="6" class="empty error" style="color:var(--red)">Unable to load assigned complaints. Please ensure the server is running.</td></tr>`;
+        }
+    }
+
+    function viewComplaint(id) {
+        window.location.href = "staff-complaint.html?id=" + id;
+    }
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = "index.html";
+    }
+    
+    function escapeHtml(value){
+        return String(value ?? "")
+            .replace(/&/g,"&amp;")
+            .replace(/</g,"&lt;")
+            .replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;")
+            .replace(/'/g,"&#039;");
+    }
+
+    /* INIT */
+    loadComplaints();
+</script>
+
+</body>
+</html>

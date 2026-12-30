@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College | Report a Problem</title>
+    <meta name="description" content="Submit a new facility maintenance complaint.">
+    <link rel="stylesheet" href="theme.css">
+
+<style>
+/* ================= PAGE-SPECIFIC STYLES ================= */
+
+/* MAIN WRAPPER */
+.main {
+    max-width: 950px;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.topbar-left h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.topbar-left p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.back-link {
+    color: var(--emerald);
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.back-link:hover {
+    color: var(--lime);
+}
+
+/* FORM CARD */
+.form-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+}
+
+.field-block {
+    margin-bottom: 24px;
+}
+
+.row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field-label {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.field-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-left: 6px;
+}
+
+select, input[type="text"], textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    transition: all 0.25s var(--ease);
+    outline: none;
+}
+
+select:focus, input[type="text"]:focus, textarea:focus {
+    border-color: var(--lime);
+    background: var(--card);
+    box-shadow: 0 0 0 3px rgba(124, 207, 78, 0.1);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* SEVERITY CHIPS */
+.severity-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.severity-chip {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    background: var(--bg);
+    transition: all 0.25s var(--ease);
+    user-select: none;
+}
+
+.severity-chip:hover {
+    border-color: var(--text-muted);
+}
+
+.severity-chip.selected {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.severity-chip.selected.low { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.severity-chip.selected.medium { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+.severity-chip.selected.high { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+.severity-chip.selected.critical { background: #f9d4d4; border-color: #a82e2e; color: #a82e2e; }
+
+/* SUBMIT BUTTON */
+.submit-btn {
+    background: linear-gradient(135deg, var(--lime), #55b830);
+    color: var(--forest-deep);
+    border: none;
+    padding: 16px 24px;
+    border-radius: var(--radius-sm);
+    font-weight: 800;
+    font-size: 14px;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.25s var(--ease);
+    box-shadow: 0 6px 15px rgba(124, 207, 78, 0.2);
+    letter-spacing: .02em;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(124, 207, 78, 0.3);
+}
+
+.submit-btn:disabled {
+    background: var(--border);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* FORM MESSAGES */
+#formMessage {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+    text-align: center;
+}
+
+#formMessage.success {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+    display: block;
+}
+
+#formMessage.error {
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+    display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+    .form-card { padding: 24px; }
+    .row-2 { grid-template-columns: 1fr; gap: 16px; }
+    .severity-options { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .severity-options { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MOBILE TOGGLE -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">SC</div>
+        <div>
+            <div class="brand-name">Smart College</div>
+            <div class="brand-tag">STUDENT PORTAL</div>
+        </div>
+    </div>
+
+    <div class="nav-group-label">Menu</div>
+
+    <nav class="nav">
+        <a href="student-dashboard.html" class="nav-link">
+            <span class="ic">⌂</span> Dashboard
+        </a>
+        <a href="student-complaint.html" class="nav-link active">
+            <span class="ic">◈</span> New Complaint
+        </a>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-link logout">
+                <span class="ic">🚪</span> Logout
+            </a>
+        </div>
+    </nav>
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+    <div class="topbar animate-in">
+        <div class="topbar-left">
+            <h1>Report a Problem</h1>
+            <p>Let us know what needs fixing on campus</p>
+        </div>
+
+        <a href="student-dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="form-card animate-in animate-in-delay-1">
+
+        <form id="complaintForm">
+
+            <div class="row-2 field-block">
+                <div>
+                    <label class="field-label">Facility / Location</label>
+                    <select id="facilityId" required>
+                        <option value="">Loading facilities...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="field-label">Complaint Category</label>
+                    <select id="categoryId" required>
+                        <option value="">Loading categories...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-block">
+                <label class="field-label">
+                    How severe is it?
+                    <span class="field-hint">— this helps us prioritize</span>
+                </label>
+
+                <div class="severity-options" id="severityOptions">
+                    <div class="severity-chip low" data-value="LOW">
+                        🟢 Low
+                    </div>
+                    <div class="severity-chip medium selected" data-value="MEDIUM">
+                        🟡 Medium
+                    </div>
+                    <div class="severity-chip high" data-value="HIGH">
+                        🟠 High
+                    </div>
+                    <div class="severity-chip critical" data-value="CRITICAL">
+                        🔴 Critical
+                    </div>
+                </div>
+            </div>
+
+            <div class="field-block">
+                <label class="field-label">Title</label>
+                <input type="text" id="title" placeholder="e.g. Broken fan in classroom" maxlength="150" required>
+            </div>
+
+            <div class="field-block">
+                <label class="field-label">Description</label>
+                <textarea id="description" placeholder="Describe the issue in as much detail as you can..." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Submit Complaint
+            </button>
+
+            <div id="formMessage"></div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<script>
+    /* MOBILE SIDEBAR */
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+        });
+    }
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        });
+    }
+
+    /* AUTH CHECK */
+    const studentId = localStorage.getItem("userId");
+    if (!studentId) {
+        window.location.href = "index.html";
+    }
+
+    /* SEVERITY SELECTION */
+    let selectedSeverity = "MEDIUM";
+    document.querySelectorAll(".severity-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+            document.querySelectorAll(".severity-chip").forEach(c => c.classList.remove("selected"));
+            chip.classList.add("selected");
+            selectedSeverity = chip.getAttribute("data-value");
+        });
+    });
+
+    /* API ENDPOINTS */
+    const API = "http://localhost:8080";
+
+    /* LOAD FACILITIES */
+    async function loadFacilities() {
+        const select = document.getElementById("facilityId");
+        try {
+            const response = await fetch(`${API}/api/facilities`);
+            const facilities = await response.json();
+            select.innerHTML = '<option value="">Select facility</option>';
+            facilities.filter(f => f.status === "ACTIVE").forEach(f => {
+                const option = document.createElement("option");
+                option.value = f.facilityId;
+                option.textContent = f.facilityName + " — " + f.location;
+                select.appendChild(option);
+            });
+        } catch (error) {
+            console.error(error);
+            select.innerHTML = '<option value="">Unable to load facilities</option>';
+        }
+    }
+
+    /* LOAD CATEGORIES */
+    async function loadCategories() {
+        const select = document.getElementById("categoryId");
+        try {
+            const response = await fetch(`${API}/api/categories`);
+            const categories = await response.json();
+            select.innerHTML = '<option value="">Select category</option>';
+            categories.filter(c => c.status === "ACTIVE").forEach(c => {
+                const option = document.createElement("option");
+                option.value = c.categoryId;
+                option.textContent = c.categoryName;
+                select.appendChild(option);
+            });
+        } catch (error) {
+            console.error(error);
+            select.innerHTML = '<option value="">Unable to load categories</option>';
+        }
+    }
+
+    /* FORM MESSAGES */
+    function showMessage(text, isError) {
+        const box = document.getElementById("formMessage");
+        box.textContent = text;
+        box.className = isError ? "error" : "success";
+    }
+
+    /* SUBMIT COMPLAINT */
+    document.getElementById("complaintForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const facilityId = document.getElementById("facilityId").value;
+        const categoryId = document.getElementById("categoryId").value;
+        const title = document.getElementById("title").value.trim();
+        const description = document.getElementById("description").value.trim();
+
+        if (!facilityId || !categoryId || !title || !description) {
+            showMessage("Please fill in all required fields.", true);
+            return;
+        }
+
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+
+        const complaintData = {
+            student: { userId: Number(studentId) },
+            facilityId: Number(facilityId),
+            categoryId: Number(categoryId),
+            title: title,
+            description: description,
+            severity: selectedSeverity,
+            priority: selectedSeverity
+        };
+
+        try {
+            const response = await fetch(`${API}/api/complaints`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(complaintData)
+            });
+
+            if (!response.ok) { throw new Error("Unable to submit complaint"); }
+
+            const saved = await response.json();
+            showMessage("Complaint submitted successfully! Redirecting...", false);
+
+            setTimeout(() => {
+                window.location.href = "student-complaint-details.html?id=" + saved.complaintId;
+            }, 1200);
+
+        } catch (error) {
+            console.error(error);
+            showMessage("Cannot connect to the server. Make sure Spring Boot is running.", true);
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit Complaint";
+        }
+    });
+
+    /* INIT */
+    loadFacilities();
+    loadCategories();
+</script>
+
+</body>
+</html>

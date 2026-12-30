@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Command Center | Smart College</title>
+<meta name="description" content="Admin dashboard for Smart College facility monitoring, complaint management, and campus operations.">
+<link rel="stylesheet" href="theme.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* ================= ADMIN-SPECIFIC STYLES ================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.eyebrow {
+    color: var(--fresh);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.header-sub {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+    background: var(--card);
+    border: 1px solid var(--border-light);
+    border-radius: 50px;
+    box-shadow: var(--shadow-sm);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lime), #4caf50);
+    color: var(--forest-deep);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.profile-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.profile-role {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+}
+
+/* ================= ADMIN HERO ================= */
+
+.admin-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(105deg, rgba(124, 207, 78, 0.10), transparent 45%),
+        var(--card);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-hero::after {
+    content: '';
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    top: -100px;
+    border: 1px solid rgba(124, 207, 78, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    color: var(--fresh);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.admin-hero h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
+}
+
+.admin-hero p {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.live {
+    position: relative;
+    z-index: 2;
+    padding: 9px 15px;
+    border-radius: 50px;
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    white-space: nowrap;
+}
+
+.live i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ================= STAT CARDS ================= */
+
+.admin-stats .stat {
+    background: var(--card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s var(--ease);
+}
+
+.admin-stats .stat:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.admin-stats .stat::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+}
+
+.admin-stats .stat:nth-child(1)::before { background: var(--lime); }
+.admin-stats .stat:nth-child(2)::before { background: var(--amber); }
+.admin-stats .stat:nth-child(3)::before { background: var(--blue); }
+.admin-stats .stat:nth-child(4)::before { background: var(--green); }
+
+.stat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-title {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.stat .stat-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 14px;
+    background: var(--bg-alt);
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 14px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+}
+
+.stat-note {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* ================= CONTENT GRID ================= */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.55fr .9fr;
+    gap: 18px;
+}
+
+.activity-chart {
+    height: 290px;
+}
+
+/* ================= PRIORITY ================= */
+
+.priority-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.priority-item {
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+}
+
+.priority-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 9px;
+}
+
+.priority-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.priority-count {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--border-light);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.6s var(--ease);
+}
+
+.priority-item.low .progress-bar span { background: var(--green); }
+.priority-item.medium .progress-bar span { background: var(--blue); }
+.priority-item.high .progress-bar span { background: var(--amber); }
+.priority-item.critical .progress-bar span { background: var(--red); }
+
+/* ================= BOTTOM GRID ================= */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.snapshot {
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    transition: all 0.25s var(--ease);
+}
+
+.snapshot:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.snapshot-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 18px;
+}
+
+.snapshot-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+}
+
+.facility-icon { background: var(--purple-soft); color: var(--purple); }
+.water-icon { background: var(--blue-soft); color: var(--blue); }
+.action-icon { background: var(--lime-soft); color: var(--emerald); }
+
+.snapshot-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.snapshot-sub {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.snapshot-main {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.snapshot-number {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+}
+
+.snapshot-label {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-bottom: 4px;
+}
+
+.snapshot-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.snapshot-row strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+/* ================= QUICK ACTIONS ================= */
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.action {
+    padding: 12px;
+    border: 1px solid var(--border-light);
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s var(--ease);
+    text-align: center;
+}
+
+.action:hover {
+    color: var(--emerald);
+    border-color: var(--border-hover);
+    background: var(--card);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ================= PANEL BADGE ================= */
+
+.panel-badge {
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1050px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MOBILE TOGGLE -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-mark">SC</div>
+        <div>
+            <div class="brand-name">Smart College</div>
+            <div class="brand-tag">ADMIN CONTROL</div>
+        </div>
+    </div>
+
+    <div class="nav-group-label">Administration</div>
+
+    <a href="admin-dashboard.html" class="nav-link active">
+        <span class="ic">⌂</span>
+        Dashboard
+    </a>
+
+    <a href="admin-complaints.html" class="nav-link">
+        <span class="ic">◈</span>
+        Complaints
+    </a>
+
+    <a href="facilities.html" class="nav-link">
+        <span class="ic">▦</span>
+        Facilities
+    </a>
+
+    <a href="cleaning-schedule.html" class="nav-link">
+        <span class="ic">◷</span>
+        Cleaning Schedule
+    </a>
+
+    <a href="water-monitoring.html" class="nav-link">
+        <span class="ic">◉</span>
+        Water Monitoring
+    </a>
+
+    <a href="alerts.html" class="nav-link">
+        <span class="ic">!</span>
+        Alerts
+    </a>
+
+    <a href="reports.html" class="nav-link">
+        <span class="ic">◒</span>
+        Reports
+    </a>
+
+    <a href="users.html" class="nav-link">
+        <span class="ic">♙</span>
+        Users
+    </a>
+
+    <div class="sidebar-footer">
+        <a href="index.html" class="nav-link logout">
+            <span class="ic">🚪</span>
+            Logout
+        </a>
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <!-- HEADER -->
+    <header class="header animate-in">
+        <div>
+            <div class="eyebrow">Administration / Overview</div>
+            <h1>Campus Command Center</h1>
+            <div class="header-sub">A real-time operational view of your Smart College.</div>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" id="adminAvatar">A</div>
+            <div>
+                <div class="profile-name" id="adminName">Administrator</div>
+                <div class="profile-role">SYSTEM ADMINISTRATOR</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="admin-hero animate-in animate-in-delay-1">
+        <div class="hero-content">
+            <div class="hero-label">Smart Campus Management</div>
+            <h2>Good evening, Administrator.</h2>
+            <p>Monitor campus issues, maintenance workload and facility operations from one place.</p>
+        </div>
+        <div class="live"><i></i> SYSTEM ONLINE</div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats admin-stats">
+
+        <div class="stat animate-in animate-in-delay-1">
+            <div class="stat-head">
+                <span class="stat-title">TOTAL COMPLAINTS</span>
+                <div class="stat-icon">◈</div>
+            </div>
+            <div class="stat-number" id="totalComplaints">--</div>
+            <div class="stat-note">All registered complaints</div>
+        </div>
+
+        <div class="stat animate-in animate-in-delay-2">
+            <div class="stat-head">
+                <span class="stat-title">PENDING</span>
+                <div class="stat-icon">◷</div>
+            </div>
+            <div class="stat-number" id="pendingComplaints">--</div>
+            <div class="stat-note">Require administrator action</div>
+        </div>
+
+        <div class="stat animate-in animate-in-delay-3">
+            <div class="stat-head">
+                <span class="stat-title">IN PROGRESS</span>
+                <div class="stat-icon">↻</div>
+            </div>
+            <div class="stat-number" id="progressComplaints">--</div>
+            <div class="stat-note">Currently being handled</div>
+        </div>
+
+        <div class="stat animate-in animate-in-delay-4">
+            <div class="stat-head">
+                <span class="stat-title">RESOLVED</span>
+                <div class="stat-icon">✓</div>
+            </div>
+            <div class="stat-number" id="resolvedComplaints">--</div>
+            <div class="stat-note">Successfully closed</div>
+        </div>
+
+    </section>
+
+    <!-- CHART + PRIORITY -->
+    <section class="content-grid">
+
+        <div class="panel animate-in">
+            <div class="panel-head">
+                <div>
+                    <h3>Complaint Activity</h3>
+                    <div class="panel-sub">Current complaint distribution by workflow status</div>
+                </div>
+                <div class="panel-badge">LIVE DATA</div>
+            </div>
+
+            <div class="activity-chart">
+                <canvas id="activityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel animate-in animate-in-delay-2">
+            <div class="panel-head">
+                <div>
+                    <h3>Priority Matrix</h3>
+                    <div class="panel-sub">Current complaint severity</div>
+                </div>
+                <div class="panel-badge">OVERVIEW</div>
+            </div>
+
+            <div class="priority-list">
+
+                <div class="priority-item low">
+                    <div class="priority-top">
+                        <span class="priority-name">LOW</span>
+                        <span class="priority-count" id="lowCount">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <span id="lowBar" style="width:0%"></span>
+                    </div>
+                </div>
+
+                <div class="priority-item medium">
+                    <div class="priority-top">
+                        <span class="priority-name">MEDIUM</span>
+                        <span class="priority-count" id="mediumCount">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <span id="mediumBar" style="width:0%"></span>
+                    </div>
+                </div>
+
+                <div class="priority-item high">
+                    <div class="priority-top">
+                        <span class="priority-name">HIGH</span>
+                        <span class="priority-count" id="highCount">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <span id="highBar" style="width:0%"></span>
+                    </div>
+                </div>
+
+                <div class="priority-item critical">
+                    <div class="priority-top">
+                        <span class="priority-name">CRITICAL</span>
+                        <span class="priority-count" id="criticalCount">0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <span id="criticalBar" style="width:0%"></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SNAPSHOTS -->
+    <section class="bottom-grid">
+
+        <!-- FACILITIES -->
+        <div class="snapshot animate-in animate-in-delay-1">
+            <div class="snapshot-head">
+                <div class="snapshot-icon facility-icon">▦</div>
+                <div>
+                    <div class="snapshot-title">Facility Snapshot</div>
+                    <div class="snapshot-sub">College infrastructure</div>
+                </div>
+            </div>
+
+            <div class="snapshot-main">
+                <div class="snapshot-number" id="facilityTotal">--</div>
+                <div class="snapshot-label">facilities</div>
+            </div>
+
+            <div class="snapshot-row">
+                <span>Active</span>
+                <strong id="facilityActive">--</strong>
+            </div>
+
+            <div class="snapshot-row">
+                <span>Inactive</span>
+                <strong id="facilityInactive">--</strong>
+            </div>
+        </div>
+
+        <!-- WATER -->
+        <div class="snapshot animate-in animate-in-delay-2">
+            <div class="snapshot-head">
+                <div class="snapshot-icon water-icon">◉</div>
+                <div>
+                    <div class="snapshot-title">IoT Water Monitor</div>
+                    <div class="snapshot-sub">Live sensor overview</div>
+                </div>
+            </div>
+
+            <div class="snapshot-main">
+                <div class="snapshot-number" id="waterLevel">--</div>
+                <div class="snapshot-label">water level</div>
+            </div>
+
+            <div class="snapshot-row">
+                <span>TDS</span>
+                <strong id="tdsValue">--</strong>
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="snapshot animate-in animate-in-delay-3">
+            <div class="snapshot-head">
+                <div class="snapshot-icon action-icon">+</div>
+                <div>
+                    <div class="snapshot-title">Quick Actions</div>
+                    <div class="snapshot-sub">Frequently used modules</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="action" href="admin-complaints.html">View Complaints</a>
+                <a class="action" href="facilities.html">Facilities</a>
+                <a class="action" href="water-monitoring.html">Water Monitor</a>
+                <a class="action" href="reports.html">View Reports</a>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- SIDEBAR MOBILE TOGGLE -->
+<script>
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebar = document.getElementById('sidebar');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+if (sidebarToggle) {
+    sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('active');
+    });
+}
+
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('active');
+    });
+}
+</script>
+
+<!-- DASHBOARD FUNCTIONALITY -->
+<script>
+
+const API = "http://localhost:8080";
+let activityChart;
+
+/* ================= PROFILE ================= */
+
+const storedName = localStorage.getItem("name") || "Administrator";
+
+document.getElementById("adminName").textContent = storedName;
+document.getElementById("adminAvatar").textContent =
+    storedName.charAt(0).toUpperCase();
+
+/* ================= COMPLAINTS ================= */
+
+async function loadComplaints() {
+    try {
+        const response = await fetch(API + "/api/complaints");
+
+        if (!response.ok) {
+            throw new Error("Complaint API error");
+        }
+
+        const complaints = await response.json();
+
+        updateComplaintStats(complaints);
+        updatePriority(complaints);
+        drawActivityChart(complaints);
+
+    } catch (error) {
+        console.error("Complaint loading error:", error);
+    }
+}
+
+function updateComplaintStats(complaints) {
+
+    const total = complaints.length;
+
+    const pending = complaints.filter(c =>
+        c.status === "SUBMITTED" ||
+        c.status === "UNDER_REVIEW"
+    ).length;
+
+    const progress = complaints.filter(c =>
+        c.status === "ASSIGNED" ||
+        c.status === "IN_PROGRESS" ||
+        c.status === "COMPLETED" ||
+        c.status === "VERIFICATION"
+    ).length;
+
+    const resolved = complaints.filter(c =>
+        c.status === "CLOSED"
+    ).length;
+
+    document.getElementById("totalComplaints").textContent = total;
+    document.getElementById("pendingComplaints").textContent = pending;
+    document.getElementById("progressComplaints").textContent = progress;
+    document.getElementById("resolvedComplaints").textContent = resolved;
+}
+
+/* ================= PRIORITY ================= */
+
+function updatePriority(complaints) {
+
+    const total = complaints.length || 1;
+
+    const low = complaints.filter(c => c.priority === "LOW").length;
+    const medium = complaints.filter(c => c.priority === "MEDIUM").length;
+    const high = complaints.filter(c => c.priority === "HIGH").length;
+    const critical = complaints.filter(c => c.priority === "CRITICAL").length;
+
+    document.getElementById("lowCount").textContent = low;
+    document.getElementById("mediumCount").textContent = medium;
+    document.getElementById("highCount").textContent = high;
+    document.getElementById("criticalCount").textContent = critical;
+
+    document.getElementById("lowBar").style.width =
+        ((low / total) * 100) + "%";
+
+    document.getElementById("mediumBar").style.width =
+        ((medium / total) * 100) + "%";
+
+    document.getElementById("highBar").style.width =
+        ((high / total) * 100) + "%";
+
+    document.getElementById("criticalBar").style.width =
+        ((critical / total) * 100) + "%";
+}
+
+/* ================= ACTIVITY CHART ================= */
+
+function drawActivityChart(complaints) {
+
+    const statuses = {
+        "SUBMITTED": complaints.filter(c => c.status === "SUBMITTED").length,
+        "ASSIGNED": complaints.filter(c => c.status === "ASSIGNED").length,
+        "IN PROGRESS": complaints.filter(c => c.status === "IN_PROGRESS").length,
+        "COMPLETED": complaints.filter(c => c.status === "COMPLETED").length,
+        "VERIFICATION": complaints.filter(c => c.status === "VERIFICATION").length,
+        "CLOSED": complaints.filter(c => c.status === "CLOSED").length
+    };
+
+    if (activityChart) {
+        activityChart.destroy();
+    }
+
+    activityChart = new Chart(document.getElementById("activityChart"), {
+        type: "bar",
+
+        data: {
+            labels: Object.keys(statuses),
+
+            datasets: [{
+                data: Object.values(statuses),
+
+                backgroundColor: [
+                    "rgba(124,207,78,0.65)",
+                    "rgba(43,110,194,0.65)",
+                    "rgba(196,127,23,0.65)",
+                    "rgba(30,140,82,0.65)",
+                    "rgba(124,77,189,0.65)",
+                    "rgba(30,140,82,0.85)"
+                ],
+
+                borderRadius: 8,
+                borderSkipped: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color: "#7a9a88",
+                        font: {
+                            size: 10,
+                            family: "Inter"
+                        }
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+
+                    grid: {
+                        color: "rgba(212,229,218,0.30)"
+                    },
+
+                    ticks: {
+                        color: "#7a9a88",
+                        precision: 0,
+
+                        font: {
+                            size: 10,
+                            family: "Inter"
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+/* ================= FACILITIES ================= */
+
+async function loadFacilities() {
+
+    try {
+        const response = await fetch(API + "/api/facilities");
+
+        if (!response.ok) {
+            throw new Error("Facility API error");
+        }
+
+        const facilities = await response.json();
+
+        const total = facilities.length;
+
+        const active = facilities.filter(f =>
+            f.status === "ACTIVE"
+        ).length;
+
+        const inactive = facilities.filter(f =>
+            f.status === "INACTIVE"
+        ).length;
+
+        document.getElementById("facilityTotal").textContent = total;
+        document.getElementById("facilityActive").textContent = active;
+        document.getElementById("facilityInactive").textContent = inactive;
+
+    } catch (error) {
+        console.error("Facility loading error:", error);
+    }
+}
+
+/* ================= WATER MONITORING ================= */
+
+async function loadWater() {
+
+    try {
+        const response = await fetch(API + "/api/sensor-readings/device/1");
+
+        if (!response.ok) {
+            throw new Error("Sensor API error: " + response.status);
+        }
+
+        const readings = await response.json();
+
+        if (!readings.length) {
+
+            document.getElementById("tdsValue").textContent = "No readings";
+            document.getElementById("waterLevel").textContent = "Not connected";
+
+            return;
+        }
+
+        // Find the newest non-null value for each sensor independently.
+
+        const latestTDS = readings.find(r => r.tdsValue != null);
+
+        const latestWaterLevel = readings.find(r =>
+            r.waterLevel != null
+        );
+
+        document.getElementById("tdsValue").textContent =
+            latestTDS
+                ? Number(latestTDS.tdsValue).toFixed(2) + " ppm"
+                : "Not connected";
+
+        document.getElementById("waterLevel").textContent =
+            latestWaterLevel
+                ? Number(latestWaterLevel.waterLevel).toFixed(1) + "%"
+                : "Not connected";
+
+    } catch (error) {
+        console.error("Water loading error:", error);
+    }
+}
+
+/* ================= START ================= */
+
+loadComplaints();
+loadFacilities();
+loadWater();
+
+// Refresh live sensor readings every 10 seconds.
+setInterval(loadWater, 10000);
+
+</script>
+
+</body>
+</html>

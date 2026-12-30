@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Smart College</title>
+    <meta name="description" content="System-wide analytics for complaints, maintenance, and IoT alerts.">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="theme.css">
+
+    <style>
+        /* ================= PAGE-SPECIFIC STYLES ================= */
+        
+        .main {
+            margin-left: 264px;
+            padding: 30px 40px 60px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .breadcrumb {
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .breadcrumb strong {
+            color: var(--text);
+        }
+
+        .refresh-btn {
+            background: var(--lime-soft);
+            color: var(--emerald);
+            border: 1px solid var(--green-border);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s var(--ease);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .refresh-btn:hover {
+            background: var(--lime);
+            color: var(--forest-deep);
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .heading p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .error {
+            display: none;
+            background: var(--red-soft);
+            color: var(--red);
+            border: 1px solid var(--red-border);
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 24px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s var(--ease);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--lime-soft);
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(124, 207, 78, 0.05);
+            pointer-events: none;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .stat-sub {
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* CHARTS */
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: var(--card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            min-height: 380px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .chart-description {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 24px;
+        }
+
+        .chart-container {
+            height: 280px;
+            position: relative;
+        }
+
+        /* REPORT SUMMARY */
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 40px 0 20px;
+            color: var(--text);
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .report-card {
+            background: var(--card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .report-card h3 {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-name {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .report-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 800px) {
+            .main { margin-left: 0; padding: 24px; }
+            .charts { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- MOBILE TOGGLE -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-mark">SC</div>
+        <div>
+            <div class="brand-name">Smart College</div>
+            <div class="brand-tag">ADMIN CONTROL CENTER</div>
+        </div>
+    </div>
+
+    <div class="nav-group-label">MAIN MENU</div>
+
+    <nav class="nav">
+        <a href="admin-dashboard.html" class="nav-link">
+            <span class="ic">⌂</span> Dashboard
+        </a>
+        <a href="admin-complaints.html" class="nav-link">
+            <span class="ic">◈</span> Complaints
+        </a>
+        <a href="facilities.html" class="nav-link">
+            <span class="ic">▦</span> Facilities
+        </a>
+        <a href="cleaning-schedule.html" class="nav-link">
+            <span class="ic">◷</span> Cleaning Schedule
+        </a>
+        <a href="water-monitoring.html" class="nav-link">
+            <span class="ic">💧</span> Water Monitoring
+        </a>
+        <a href="alerts.html" class="nav-link">
+            <span class="ic">!</span> Alerts
+        </a>
+        <a href="reports.html" class="nav-link active">
+            <span class="ic">◒</span> Reports
+        </a>
+        <a href="users.html" class="nav-link">
+            <span class="ic">♙</span> Users
+        </a>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-link logout">
+                <span class="ic">🚪</span> Logout
+            </a>
+        </div>
+    </nav>
+</aside>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <div class="topbar animate-in">
+        <div class="breadcrumb">
+            Admin / <strong>Reports & Analytics</strong>
+        </div>
+
+        <button class="refresh-btn" onclick="loadReports()">
+            ↻ Refresh Reports
+        </button>
+    </div>
+
+    <section class="heading animate-in animate-in-delay-1">
+        <h1>Reports & Analytics</h1>
+        <p>Monitor complaints, maintenance activity and IoT alerts through system-wide analytics.</p>
+    </section>
+
+    <div id="errorBox" class="error"></div>
+
+    <div id="loading" class="loading">
+        Loading report data...
+    </div>
+
+    <div id="reportContent" style="display:none;">
+
+        <!-- STATS -->
+        <section class="stats animate-in animate-in-delay-2">
+            <div class="stat-card">
+                <div class="stat-label">Total Complaints</div>
+                <div id="totalComplaints" class="stat-value">0</div>
+                <div class="stat-sub">All registered complaints</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Open Complaints</div>
+                <div id="openComplaints" class="stat-value" style="color:var(--amber)">0</div>
+                <div class="stat-sub">Currently requiring attention</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Closed Complaints</div>
+                <div id="closedComplaints" class="stat-value" style="color:var(--green)">0</div>
+                <div class="stat-sub">Successfully completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">IoT Alerts</div>
+                <div id="iotAlerts" class="stat-value" style="color:var(--blue)">0</div>
+                <div class="stat-sub">Sensor-generated alerts</div>
+            </div>
+        </section>
+
+        <!-- CHARTS -->
+        <section class="charts animate-in animate-in-delay-3">
+            <div class="chart-card">
+                <div class="chart-title">Complaint Status Distribution</div>
+                <div class="chart-description">Current distribution of complaints by workflow status.</div>
+                <div class="chart-container"><canvas id="statusChart"></canvas></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">Complaint Severity</div>
+                <div class="chart-description">Distribution based on reported complaint severity.</div>
+                <div class="chart-container"><canvas id="severityChart"></canvas></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">Complaint Categories</div>
+                <div class="chart-description">Complaints grouped according to facility issue category.</div>
+                <div class="chart-container"><canvas id="categoryChart"></canvas></div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">IoT Alert Status</div>
+                <div class="chart-description">Current status of alerts generated by IoT devices.</div>
+                <div class="chart-container"><canvas id="alertChart"></canvas></div>
+            </div>
+        </section>
+
+        <!-- SUMMARY -->
+        <h2 class="section-title animate-in">System Performance Summary</h2>
+
+        <section class="report-grid animate-in">
+            <div class="report-card">
+                <h3>Complaint Performance</h3>
+                <div class="metric">
+                    <span class="metric-name">Resolution Rate</span>
+                    <span id="resolutionRate" class="metric-value">0%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-name">Pending</span>
+                    <span id="pendingCount" class="metric-value">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-name">In Progress</span>
+                    <span id="progressCount" class="metric-value">0</span>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <h3>Maintenance Activity</h3>
+                <div class="metric">
+                    <span class="metric-name">Scheduled Activities</span>
+                    <span id="scheduleCount" class="metric-value">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-name">Completed Activities</span>
+                    <span id="completedScheduleCount" class="metric-value">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-name">In Progress</span>
+                    <span id="activeScheduleCount" class="metric-value">0</span>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <h3>IoT Monitoring</h3>
+                <div class="metric">
+                    <span class="metric-name">Total Alerts</span>
+                    <span id="alertTotal" class="metric-value">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-name">Active Alerts</span>
+                    <span id="activeAlertCount" class="metric-value">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-name">Resolved Alerts</span>
+                    <span id="resolvedAlertCount" class="metric-value">0</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+    /* MOBILE SIDEBAR */
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+        });
+    }
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        });
+    }
+
+    const API_BASE = "http://localhost:8080";
+    let statusChart, severityChart, categoryChart, alertChart;
+
+    /* CHART COLORS - THEMED GREEN/GOLD */
+    const colors = {
+        primary: '#158356',     // green
+        secondary: '#7ccf4e',   // lime
+        tertiary: '#f4b41a',    // amber
+        quaternary: '#295444',  // forest deep
+        quinary: '#d33636',     // red
+        senary: '#3069a3',      // blue
+        bgTokens: [
+            'rgba(21, 131, 86, 0.7)',
+            'rgba(124, 207, 78, 0.7)',
+            'rgba(244, 180, 26, 0.7)',
+            'rgba(41, 84, 68, 0.7)',
+            'rgba(211, 54, 54, 0.7)',
+            'rgba(48, 105, 163, 0.7)'
+        ],
+        borderTokens: [
+            '#158356',
+            '#7ccf4e',
+            '#f4b41a',
+            '#295444',
+            '#d33636',
+            '#3069a3'
+        ]
+    };
+
+    Chart.defaults.color = '#8b9bb4';
+    Chart.defaults.font.family = "'Inter', sans-serif";
+
+    /* ========================= LOAD REPORT DATA ========================= */
+    async function loadReports() {
+        const loading = document.getElementById("loading");
+        const content = document.getElementById("reportContent");
+        const errorBox = document.getElementById("errorBox");
+
+        loading.style.display = "block";
+        content.style.display = "none";
+        errorBox.style.display = "none";
+
+        try {
+            const responses = await Promise.all([
+                fetch(`${API_BASE}/api/complaints`),
+                fetch(`${API_BASE}/api/iot-alerts`),
+                fetch(`${API_BASE}/api/maintenance-schedules`)
+            ]);
+
+            if (!responses[0].ok) { throw new Error("Unable to load complaints."); }
+
+            const complaints = await responses[0].json();
+            const alerts = responses[1].ok ? await responses[1].json() : [];
+            const schedules = responses[2].ok ? await responses[2].json() : [];
+
+            generateReports(complaints, alerts, schedules);
+
+            loading.style.display = "none";
+            content.style.display = "block";
+
+        } catch (error) {
+            console.error(error);
+            loading.style.display = "none";
+            errorBox.textContent = "Could not load report data. Make sure Spring Boot is running and the required APIs are available.";
+            errorBox.style.display = "block";
+        }
+    }
+
+    /* ========================= GENERATE REPORTS ========================= */
+    function generateReports(complaints, alerts, schedules) {
+        complaints = Array.isArray(complaints) ? complaints : [];
+        alerts = Array.isArray(alerts) ? alerts : [];
+        schedules = Array.isArray(schedules) ? schedules : [];
+
+        /* COMPLAINT COUNTS */
+        const total = complaints.length;
+        const closed = complaints.filter(c => normalize(c.status) === "CLOSED").length;
+        const open = total - closed;
+        const pending = complaints.filter(c => ["SUBMITTED", "UNDER_REVIEW"].includes(normalize(c.status))).length;
+        const inProgress = complaints.filter(c => ["ASSIGNED", "IN_PROGRESS", "COMPLETED", "VERIFICATION"].includes(normalize(c.status))).length;
+        const resolutionRate = total > 0 ? Math.round((closed / total) * 100) : 0;
+
+        document.getElementById("totalComplaints").textContent = total;
+        document.getElementById("openComplaints").textContent = open;
+        document.getElementById("closedComplaints").textContent = closed;
+        document.getElementById("resolutionRate").textContent = resolutionRate + "%";
+        document.getElementById("pendingCount").textContent = pending;
+        document.getElementById("progressCount").textContent = inProgress;
+
+        /* MAINTENANCE COUNTS */
+        const completedSchedules = schedules.filter(s => normalize(s.status) === "COMPLETED").length;
+        const activeSchedules = schedules.filter(s => ["IN_PROGRESS", "STARTED"].includes(normalize(s.status))).length;
+        
+        document.getElementById("scheduleCount").textContent = schedules.length;
+        document.getElementById("completedScheduleCount").textContent = completedSchedules;
+        document.getElementById("activeScheduleCount").textContent = activeSchedules;
+
+        /* ALERT COUNTS */
+        const activeAlerts = alerts.filter(a => normalize(a.status) === "ACTIVE").length;
+        const resolvedAlerts = alerts.filter(a => normalize(a.status) === "RESOLVED").length;
+        
+        document.getElementById("iotAlerts").textContent = alerts.length;
+        document.getElementById("alertTotal").textContent = alerts.length;
+        document.getElementById("activeAlertCount").textContent = activeAlerts;
+        document.getElementById("resolvedAlertCount").textContent = resolvedAlerts;
+
+        /* CHARTS */
+        const statusLabels = ["SUBMITTED", "ASSIGNED", "IN_PROGRESS", "COMPLETED", "VERIFICATION", "CLOSED"];
+        const statusData = statusLabels.map(status => complaints.filter(c => normalize(c.status) === status).length);
+        createStatusChart(statusLabels, statusData);
+
+        const severityLabels = ["LOW", "MEDIUM", "HIGH", "CRITICAL"];
+        const severityData = severityLabels.map(severity => complaints.filter(c => normalize(c.severity) === severity).length);
+        createSeverityChart(severityLabels, severityData);
+
+        const categoryMap = {};
+        complaints.forEach(c => {
+            let category = c.categoryName || c.category?.categoryName || c.category?.name || "Other";
+            categoryMap[category] = (categoryMap[category] || 0) + 1;
+        });
+        const categoryLabels = Object.keys(categoryMap);
+        const categoryData = Object.values(categoryMap);
+        createCategoryChart(categoryLabels, categoryData);
+
+        const alertLabels = ["ACTIVE", "ACKNOWLEDGED", "RESOLVED"];
+        const alertData = alertLabels.map(status => alerts.filter(a => normalize(a.status) === status).length);
+        createAlertChart(alertLabels, alertData);
+    }
+
+    /* ========================= STATUS CHART ========================= */
+    function createStatusChart(labels, data) {
+        if (statusChart) statusChart.destroy();
+        statusChart = new Chart(document.getElementById("statusChart"), {
+            type: "doughnut",
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: colors.bgTokens,
+                    borderColor: colors.borderTokens,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } }
+            }
+        });
+    }
+
+    /* ========================= SEVERITY CHART ========================= */
+    function createSeverityChart(labels, data) {
+        if (severityChart) severityChart.destroy();
+        severityChart = new Chart(document.getElementById("severityChart"), {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Complaints",
+                    data: data,
+                    backgroundColor: [colors.bgTokens[0], colors.bgTokens[2], colors.bgTokens[4], '#7c1226'],
+                    borderColor: [colors.borderTokens[0], colors.borderTokens[2], colors.borderTokens[4], '#4a0815'],
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    }
+
+    /* ========================= CATEGORY CHART ========================= */
+    function createCategoryChart(labels, data) {
+        if (categoryChart) categoryChart.destroy();
+        categoryChart = new Chart(document.getElementById("categoryChart"), {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Complaints",
+                    data: data,
+                    backgroundColor: colors.primary,
+                    borderColor: colors.primary,
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: "y",
+                scales: { x: { beginAtZero: true, ticks: { precision: 0 } } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    }
+
+    /* ========================= ALERT CHART ========================= */
+    function createAlertChart(labels, data) {
+        if (alertChart) alertChart.destroy();
+        alertChart = new Chart(document.getElementById("alertChart"), {
+            type: "doughnut",
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: [colors.bgTokens[4], colors.bgTokens[2], colors.bgTokens[0]],
+                    borderColor: [colors.borderTokens[4], colors.borderTokens[2], colors.borderTokens[0]],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } }
+            }
+        });
+    }
+
+    /* ========================= HELPERS ========================= */
+    function normalize(value) {
+        if (value === null || value === undefined) return "";
+        if (typeof value === "object" && value.name) return String(value.name).toUpperCase();
+        return String(value).toUpperCase();
+    }
+
+    /* INIT */
+    loadReports();
+
+</script>
+
+</body>
+</html>
