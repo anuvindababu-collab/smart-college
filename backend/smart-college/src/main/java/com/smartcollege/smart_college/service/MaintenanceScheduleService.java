@@ -1,4 +1,3 @@
-
 package com.smartcollege.smart_college.service;
 
 import java.time.LocalDate;
@@ -23,33 +22,28 @@ public class MaintenanceScheduleService {
         return scheduleRepository.findAll();
     }
 
-    public List<MaintenanceSchedule> getSchedulesByDate(LocalDate date) {
+    public List<MaintenanceSchedule> getSchedulesByDate(
+            LocalDate date) {
         return scheduleRepository.findByScheduledDate(date);
     }
 
-    public List<MaintenanceSchedule> getSchedulesByStaff(Integer staffId) {
+    public List<MaintenanceSchedule> getSchedulesByStaff(
+            Integer staffId) {
         return scheduleRepository.findByAssignedStaffId(staffId);
     }
 
-    public List<MaintenanceSchedule> getSchedulesByFacility(Integer facilityId) {
+    public List<MaintenanceSchedule> getSchedulesByFacility(
+            Integer facilityId) {
         return scheduleRepository.findByFacilityId(facilityId);
     }
 
-    public MaintenanceSchedule createSchedule(MaintenanceSchedule schedule) {
+    // Create a new cleaning schedule
+    public MaintenanceSchedule createSchedule(
+            MaintenanceSchedule schedule) {
 
-        if (schedule.getFacilityId() == null
-                || schedule.getAssignedStaffId() == null
-                || schedule.getTaskType() == null
-                || schedule.getScheduledDate() == null) {
-            throw new IllegalArgumentException(
-                    "Facility, staff, task type and scheduled date are required.");
-        }
-
-        if (schedule.getStatus() == null) {
-            schedule.setStatus(MaintenanceSchedule.Status.SCHEDULED);
-        }
+        schedule.setScheduleId(null);
+        schedule.setStatus(MaintenanceSchedule.Status.SCHEDULED);
 
         return scheduleRepository.save(schedule);
     }
 }
-

@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Water Intelligence | Smart College</title>
 <meta name="description" content="IoT Water Monitoring Dashboard for Smart College.">
-
 <link rel="stylesheet" href="theme.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -15,13 +14,10 @@
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    background: radial-gradient(circle at top right, rgba(124,207,78,.05), transparent 40%);
+    background: radial-gradient(circle at top right, rgba(124, 207, 78, 0.05), transparent 40%);
 }
 
-.main {
-    position: relative;
-    z-index: 5;
-}
+.main { position: relative; z-index: 5; }
 
 .topbar {
     display: flex;
@@ -44,12 +40,10 @@
     margin-top: 5px;
     font-size: 26px;
     font-weight: 800;
-    letter-spacing: -.5px;
+    letter-spacing: -0.5px;
 }
 
-.page-title span {
-    color: var(--emerald);
-}
+.page-title span { color: var(--emerald); }
 
 .top-status {
     display: flex;
@@ -62,7 +56,7 @@
     color: var(--green);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: .08em;
+    letter-spacing: 0.08em;
 }
 
 .live-dot {
@@ -75,21 +69,19 @@
 }
 
 @keyframes pulse {
-    0%,100% { opacity: 1; }
-    50% { opacity: .4; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
 }
-
-/* HERO */
 
 .water-hero {
     position: relative;
     overflow: hidden;
     min-height: 280px;
     display: grid;
-    grid-template-columns: 1.15fr .85fr;
+    grid-template-columns: 1.15fr 0.85fr;
     background:
-        radial-gradient(circle at 78% 45%, rgba(60,179,113,.15), transparent 32%),
-        linear-gradient(135deg,var(--forest-deep),var(--forest));
+        radial-gradient(circle at 78% 45%, rgba(60, 179, 113, 0.15), transparent 32%),
+        linear-gradient(135deg, var(--forest-deep), var(--forest));
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
     margin-bottom: 24px;
@@ -121,9 +113,7 @@
     letter-spacing: -1px;
 }
 
-.water-hero h1 span {
-    color: var(--lime-light);
-}
+.water-hero h1 span { color: var(--lime-light); }
 
 .water-hero p {
     max-width: 540px;
@@ -139,16 +129,14 @@
     gap: 9px;
     margin-top: 20px;
     padding: 8px 14px;
-    border: 1px solid rgba(124,207,78,.2);
+    border: 1px solid rgba(124, 207, 78, 0.2);
     border-radius: 50px;
-    background: rgba(11,46,26,.6);
+    background: rgba(11, 46, 26, 0.6);
     font-size: 11px;
     color: #c0dcc8;
 }
 
-.device-chip b {
-    color: var(--lime);
-}
+.device-chip b { color: var(--lime); }
 
 .hero-visual {
     position: relative;
@@ -163,11 +151,11 @@
     height: 210px;
     transform: rotate(45deg);
     border-radius: 70% 20% 70% 20%;
-    background: linear-gradient(145deg,var(--lime-light),var(--fresh) 58%,var(--emerald));
+    background: linear-gradient(145deg, var(--lime-light), var(--fresh) 58%, var(--emerald));
     box-shadow:
-        inset -15px -20px 35px rgba(0,0,0,.2),
-        inset 12px 12px 25px rgba(255,255,255,.2),
-        0 0 60px rgba(124,207,78,.3);
+        inset -15px -20px 35px rgba(0, 0, 0, 0.2),
+        inset 12px 12px 25px rgba(255, 255, 255, 0.2),
+        0 0 60px rgba(124, 207, 78, 0.3);
     overflow: hidden;
 }
 
@@ -178,15 +166,15 @@
     height: 70px;
     left: -15%;
     bottom: 18px;
-    background: rgba(255,255,255,.15);
+    background: rgba(255, 255, 255, 0.15);
     border-radius: 50%;
     transform: rotate(-10deg);
     animation: waterShift 4s ease-in-out infinite;
 }
 
 @keyframes waterShift {
-    0%,100% { transform: translate(-3px,0) rotate(-10deg); }
-    50% { transform: translate(8px,5px) rotate(-7deg); }
+    0%, 100% { transform: translate(-3px, 0) rotate(-10deg); }
+    50% { transform: translate(8px, 5px) rotate(-7deg); }
 }
 
 .drop-text {
@@ -212,13 +200,12 @@
     font-weight: 800;
     letter-spacing: .16em;
     margin-top: 3px;
+    opacity: 0.9;
 }
-
-/* SENSOR CARDS */
 
 .sensor-grid {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
     margin-bottom: 24px;
 }
@@ -230,7 +217,7 @@
     border: 1px solid var(--border-light);
     border-radius: var(--radius-lg);
     background: var(--card);
-    transition: all .25s var(--ease);
+    transition: all 0.25s var(--ease);
 }
 
 .sensor-card:hover {
@@ -283,6 +270,7 @@
     font-size: 32px;
     font-weight: 800;
     color: var(--text);
+    letter-spacing: -0.5px;
 }
 
 .sensor-value span:last-child {
@@ -309,13 +297,12 @@
     bottom: 22px;
     font-size: 10px;
     color: var(--text-muted);
+    font-weight: 500;
 }
-
-/* CONTENT GRID */
 
 .content-grid {
     display: grid;
-    grid-template-columns: 1.5fr .8fr;
+    grid-template-columns: 1.5fr 0.8fr;
     gap: 20px;
     margin-bottom: 24px;
 }
@@ -354,11 +341,7 @@
     height: 320px;
 }
 
-/* DEVICE PANEL */
-
-.device-main {
-    padding: 24px;
-}
+.device-main { padding: 24px; }
 
 .device-status {
     display: flex;
@@ -408,6 +391,7 @@
 
 .info-row span:first-child {
     color: var(--text-muted);
+    font-weight: 500;
 }
 
 .info-row span:last-child {
@@ -416,15 +400,9 @@
     font-weight: 700;
 }
 
-/* ALERTS */
+.alert-panel { margin-bottom: 24px; }
 
-.alert-panel {
-    margin-bottom: 24px;
-}
-
-.alert-content {
-    padding: 20px 24px;
-}
+.alert-content { padding: 20px 24px; }
 
 .alert-item {
     display: flex;
@@ -436,9 +414,7 @@
     margin-bottom: 12px;
 }
 
-.alert-item:last-child {
-    margin-bottom: 0;
-}
+.alert-item:last-child { margin-bottom: 0; }
 
 .alert-icon {
     width: 40px;
@@ -447,13 +423,11 @@
     display: grid;
     place-items: center;
     border-radius: 10px;
-    background: rgba(196,127,23,.15);
+    background: rgba(196, 127, 23, 0.15);
     font-size: 18px;
 }
 
-.alert-info {
-    min-width: 0;
-}
+.alert-info { min-width: 0; }
 
 .alert-top {
     display: flex;
@@ -474,7 +448,7 @@
     font-size: 9px;
     font-weight: 800;
     color: var(--amber);
-    background: rgba(196,127,23,.1);
+    background: rgba(196, 127, 23, 0.1);
 }
 
 .alert-message {
@@ -488,13 +462,12 @@
     margin-top: 8px;
     color: var(--text-muted);
     font-size: 10px;
+    font-weight: 500;
 }
-
-/* THRESHOLDS */
 
 .threshold-grid {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     padding: 24px;
 }
@@ -532,57 +505,33 @@
 .loading {
     color: var(--text-muted);
     font-size: 12px;
+    font-weight: 500;
 }
 
 .error {
     color: var(--red);
     font-size: 12px;
+    font-weight: 500;
 }
 
-/* RESPONSIVE */
-
-@media(max-width:1100px) {
-    .water-hero {
-        grid-template-columns: 1fr .75fr;
-    }
-    .sensor-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
+@media (max-width: 1100px) {
+    .water-hero { grid-template-columns: 1fr 0.75fr; }
 }
 
-@media(max-width:850px) {
-    .water-hero {
-        grid-template-columns: 1fr;
-    }
-    .hero-visual {
-        min-height: 250px;
-        padding-bottom: 30px;
-    }
-    .sensor-grid,
-    .content-grid,
-    .threshold-grid {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 850px) {
+    .water-hero { grid-template-columns: 1fr; }
+    .hero-visual { min-height: 250px; padding-bottom: 30px; }
+    .sensor-grid { grid-template-columns: 1fr; }
+    .content-grid { grid-template-columns: 1fr; }
+    .threshold-grid { grid-template-columns: 1fr; }
 }
 
-@media(max-width:560px) {
-    .topbar {
-        align-items: flex-start;
-        gap: 12px;
-    }
-    .hero-copy {
-        padding: 25px 22px;
-    }
-    .water-hero h1 {
-        font-size: 28px;
-    }
-    .drop {
-        width: 135px;
-        height: 170px;
-    }
-    .drop-value {
-        font-size: 28px;
-    }
+@media (max-width: 560px) {
+    .topbar { align-items: flex-start; gap: 12px; }
+    .hero-copy { padding: 25px 22px; }
+    .water-hero h1 { font-size: 28px; }
+    .drop { width: 135px; height: 170px; }
+    .drop-value { font-size: 28px; }
 }
 </style>
 </head>
@@ -591,12 +540,10 @@
 
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 <div class="water-bg"></div>
 
-<!-- SIDEBAR -->
-
 <aside class="sidebar" id="sidebar">
-
     <div class="brand">
         <div class="brand-mark">💧</div>
         <div>
@@ -610,31 +557,24 @@
     <a href="admin-dashboard.html" class="nav-link">
         <span class="ic">⌂</span> Dashboard
     </a>
-
     <a href="admin-complaints.html" class="nav-link">
         <span class="ic">◈</span> Complaints
     </a>
-
     <a href="facilities.html" class="nav-link">
         <span class="ic">▦</span> Facilities
     </a>
-
     <a href="cleaning-schedule.html" class="nav-link">
         <span class="ic">◷</span> Cleaning Schedule
     </a>
-
     <a href="water-monitoring.html" class="nav-link active">
         <span class="ic">💧</span> Water Monitoring
     </a>
-
     <a href="alerts.html" class="nav-link">
         <span class="ic">!</span> Alerts
     </a>
-
     <a href="reports.html" class="nav-link">
         <span class="ic">◒</span> Reports
     </a>
-
     <a href="users.html" class="nav-link">
         <span class="ic">♙</span> Users
     </a>
@@ -644,235 +584,174 @@
             <span class="ic">🚪</span> Logout
         </a>
     </div>
-
 </aside>
 
 <main class="main">
-
-    <!-- TOPBAR -->
 
     <div class="topbar animate-in">
         <div>
             <div class="page-label">IoT / Water Intelligence</div>
             <div class="page-title">Water <span>Monitoring</span></div>
         </div>
-
         <div class="top-status">
             <span class="live-dot"></span> SYSTEM LIVE
         </div>
     </div>
 
-    <!-- HERO -->
-
     <section class="water-hero animate-in animate-in-delay-1">
-
         <div class="hero-copy">
             <div class="eyebrow">💧 Smart Water Infrastructure</div>
-
             <h1>Water <span>Intelligence</span></h1>
-
-            <p>
-                Monitor water quality and surface wetness using the connected
-                NodeMCU IoT monitoring unit with TDS and HW-038 sensors.
-            </p>
-
+            <p>Monitor water level and dissolved solids through the connected IoT water monitoring unit.</p>
             <div class="device-chip">
-                <span class="live-dot"></span>
-                Device <b id="deviceCode">Loading...</b>
+                <span class="live-dot"></span> Device <b id="deviceCode">Loading...</b>
             </div>
         </div>
 
         <div class="hero-visual">
             <div class="drop">
                 <div class="drop-text">
-                    <div class="drop-value" id="heroWaterLevel">--</div>
-                    <div class="drop-label">HW-038 RAW</div>
+                    <div class="drop-value" id="heroWaterLevel">--%</div>
+                    <div class="drop-label">WATER LEVEL</div>
                 </div>
             </div>
         </div>
-
     </section>
-
-    <!-- SENSOR CARDS -->
 
     <section class="sensor-grid">
 
         <!-- WATER LEVEL -->
-
         <div class="sensor-card animate-in animate-in-delay-1">
-
             <div class="sensor-top">
                 <div class="sensor-icon">💧</div>
                 <span class="live-dot"></span>
             </div>
-
             <div class="sensor-name">Water Level</div>
-
             <div class="sensor-value">
                 <span id="waterLevel">--</span><span>%</span>
             </div>
-
-            <div class="sensor-state">MONITORING</div>
+            <div class="sensor-state">NORMAL</div>
             <div class="sensor-mini">Tank capacity</div>
-
         </div>
 
         <!-- TDS -->
-
         <div class="sensor-card animate-in animate-in-delay-2">
-
             <div class="sensor-top">
                 <div class="sensor-icon">🧪</div>
                 <span class="live-dot"></span>
             </div>
-
             <div class="sensor-name">TDS Quality</div>
-
             <div class="sensor-value">
                 <span id="tdsValue">--</span><span>ppm</span>
             </div>
-
-            <div class="sensor-state">MONITORING</div>
+            <div class="sensor-state">NORMAL</div>
             <div class="sensor-mini">Dissolved solids</div>
-
         </div>
 
-        <!-- HW-038 -->
-
+        <!-- TURBIDITY - SENSOR NOT CONNECTED -->
         <div class="sensor-card animate-in animate-in-delay-3">
-
             <div class="sensor-top">
-                <div class="sensor-icon">💦</div>
-                <span class="live-dot"></span>
+                <div class="sensor-icon">🌊</div>
+                <span style="color:var(--text-muted);font-size:10px;font-weight:800;">
+                    OFFLINE
+                </span>
             </div>
 
-            <div class="sensor-name">HW-038 Wetness</div>
+            <div class="sensor-name">Turbidity</div>
 
-            <div class="sensor-value">
-                <span id="moistureValue">--</span><span>raw</span>
+            <div class="sensor-value" style="font-size:22px;">
+                Not Connected
             </div>
 
-            <div class="sensor-state">MONITORING</div>
-            <div class="sensor-mini">Raw sensor reading</div>
+            <div class="sensor-state"
+                 style="background:var(--bg-alt);color:var(--text-muted);">
+                SENSOR NOT AVAILABLE
+            </div>
 
+            <div class="sensor-mini">No turbidity sensor</div>
         </div>
 
     </section>
-
-    <!-- CHART + DEVICE -->
 
     <section class="content-grid">
 
         <div class="panel animate-in animate-in-delay-2">
-
             <div class="panel-head">
                 <div>
                     <div class="panel-title">🌊 Live Water Telemetry</div>
-                    <div class="panel-sub">
-                        Recent water-level readings, if available
-                    </div>
+                    <div class="panel-sub">Recent sensor readings from the monitoring unit</div>
                 </div>
-
-                <div class="panel-badge"
-                     style="color:var(--emerald);border-color:var(--emerald);">
-                    LIVE
-                </div>
+                <div class="panel-badge" style="color:var(--emerald);border-color:var(--emerald);">LIVE</div>
             </div>
-
             <div class="chart-wrap">
                 <canvas id="waterChart"></canvas>
             </div>
-
         </div>
 
-        <!-- DEVICE DETAILS -->
-
         <div class="panel device-panel animate-in animate-in-delay-3">
-
             <div class="panel-head">
                 <div>
                     <div class="panel-title">📡 Device Pulse</div>
-                    <div class="panel-sub">IoT device connectivity</div>
+                    <div class="panel-sub">IoT connectivity</div>
                 </div>
             </div>
 
             <div class="device-main">
-
                 <div class="device-status">
-
                     <div class="status-ring">📡</div>
-
                     <div class="status-text">
                         <strong id="deviceStatus">Checking...</strong>
-                        <span>Water Monitoring Unit</span>
+                        <span>Water Quality Monitor</span>
                     </div>
-
                 </div>
 
                 <div class="info-list">
-
                     <div class="info-row">
                         <span>Device Code</span>
                         <span id="deviceCode2">--</span>
                     </div>
-
                     <div class="info-row">
                         <span>Device Type</span>
                         <span id="deviceType">--</span>
                     </div>
-
                     <div class="info-row">
                         <span>Facility</span>
                         <span id="facilityName">Loading...</span>
                     </div>
-
                     <div class="info-row">
                         <span>Installation</span>
                         <span id="installationDate">--</span>
                     </div>
-
                     <div class="info-row">
-                        <span>Last Seen</span>
+                        <span>Last Reading</span>
                         <span id="lastSeen">--</span>
                     </div>
-
                 </div>
-
             </div>
-
         </div>
 
     </section>
 
-    <!-- ALERT CONSOLE -->
-
+    <!-- WATER ALERTS -->
     <section class="panel alert-panel animate-in">
-
         <div class="panel-head">
             <div>
                 <div class="panel-title">🚨 Water System Events</div>
-                <div class="panel-sub">
-                    Monitoring alerts generated by the IoT subsystem
-                </div>
+                <div class="panel-sub">Monitoring alerts generated by the IoT subsystem</div>
             </div>
         </div>
 
         <div class="alert-content" id="alertContainer">
             <div class="loading">Loading water events...</div>
         </div>
-
     </section>
 
-    <!-- THRESHOLDS -->
-
+    <!-- MONITORING THRESHOLDS -->
     <section class="panel animate-in">
-
         <div class="panel-head">
             <div>
                 <div class="panel-title">🎯 Monitoring Thresholds</div>
-                <div class="panel-sub">
-                    Configured project monitoring limits
-                </div>
+                <div class="panel-sub">Configured project monitoring limits</div>
             </div>
         </div>
 
@@ -891,7 +770,6 @@
             </div>
 
         </div>
-
     </section>
 
 </main>
@@ -899,36 +777,33 @@
 <script>
 
 /* MOBILE SIDEBAR */
-
-const sidebarToggle = document.getElementById("sidebarToggle");
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebar = document.getElementById('sidebar');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
 
 if (sidebarToggle) {
-    sidebarToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-        sidebarOverlay.classList.toggle("active");
+    sidebarToggle.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('active');
     });
 }
 
 if (sidebarOverlay) {
-    sidebarOverlay.addEventListener("click", () => {
-        sidebar.classList.remove("open");
-        sidebarOverlay.classList.remove("active");
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('active');
     });
 }
 
 /* API CONFIGURATION */
-
 const API = "http://localhost:8080";
 
 let waterChart = null;
 let currentDeviceId = 1;
+let isRefreshing = false;
 
-/* DATE FORMAT */
-
+/* FORMAT DATE */
 function formatDate(value) {
-
     if (!value) return "--";
 
     const date = new Date(value);
@@ -944,21 +819,35 @@ function formatDate(value) {
     });
 }
 
-/* LOAD DEVICE */
+/* CACHE DISABLED API FETCH */
+async function fetchFresh(url) {
+    const separator = url.includes("?") ? "&" : "?";
 
-async function loadDevice() {
-
-    try {
-
-        const response = await fetch(`${API}/api/iot-devices`);
-
-        if (!response.ok) {
-            throw new Error("Device API failed");
+    const response = await fetch(
+        `${url}${separator}_=${Date.now()}`,
+        {
+            cache: "no-store",
+            headers: {
+                "Cache-Control": "no-cache",
+                "Pragma": "no-cache"
+            }
         }
+    );
 
+    if (!response.ok) {
+        throw new Error("API request failed: " + response.status);
+    }
+
+    return response;
+}
+
+/* LOAD DEVICE */
+async function loadDevice() {
+    try {
+        const response = await fetchFresh(`${API}/api/iot-devices`);
         const devices = await response.json();
 
-        if (!Array.isArray(devices) || devices.length === 0) {
+        if (!devices.length) {
             throw new Error("No IoT device found");
         }
 
@@ -976,8 +865,7 @@ async function loadDevice() {
         document.getElementById("installationDate").textContent =
             device.installationDate || "--";
 
-        document.getElementById("lastSeen").textContent =
-            formatDate(device.lastSeen);
+        
 
         document.getElementById("deviceStatus").textContent =
             device.status || "UNKNOWN";
@@ -987,8 +875,7 @@ async function loadDevice() {
         return device.deviceId;
 
     } catch (error) {
-
-        console.error("Device loading error:", error);
+        console.error("Device error:", error);
 
         document.getElementById("deviceStatus").textContent = "OFFLINE";
 
@@ -997,17 +884,9 @@ async function loadDevice() {
 }
 
 /* LOAD FACILITY */
-
 async function loadFacility(facilityId) {
-
     try {
-
-        const response = await fetch(`${API}/api/facilities`);
-
-        if (!response.ok) {
-            throw new Error("Facility API failed");
-        }
-
+        const response = await fetchFresh(`${API}/api/facilities`);
         const facilities = await response.json();
 
         const facility = facilities.find(
@@ -1015,250 +894,184 @@ async function loadFacility(facilityId) {
         );
 
         document.getElementById("facilityName").textContent =
-            facility
-                ? (facility.facilityName || facility.name || "--")
-                : "Unknown Facility";
+            facility ? facility.facilityName : "Unknown Facility";
 
     } catch (error) {
-
-        console.error("Facility loading error:", error);
-
         document.getElementById("facilityName").textContent = "Unavailable";
     }
 }
 
-/* LOAD SENSOR READINGS */
-
+/* LOAD LATEST SENSOR READINGS */
 async function loadReadings(deviceId) {
-
     try {
-
-        const response = await fetch(
+        const response = await fetchFresh(
             `${API}/api/sensor-readings/device/${deviceId}`
         );
-
-        if (!response.ok) {
-            throw new Error("Reading API failed");
-        }
 
         const readings = await response.json();
 
         if (!Array.isArray(readings) || readings.length === 0) {
-
-            document.getElementById("waterLevel").textContent = "--";
-            document.getElementById("tdsValue").textContent = "--";
-            document.getElementById("moistureValue").textContent = "--";
-            document.getElementById("heroWaterLevel").textContent = "--";
-
-            drawChart([]);
-
             return;
         }
 
-        /*
-        Each sensor may save its reading as a separate database row.
-        Find the latest available value of each sensor independently.
-        */
+        /* SORT READINGS BY DATE */
+        const sortedReadings = [...readings].sort((a, b) => {
+            return new Date(b.recordedAt) - new Date(a.recordedAt);
+        });
 
-        const latestWater = readings.find(
-            r => r.waterLevel !== null && r.waterLevel !== undefined
-        );
-
-        const latestTds = readings.find(
-            r => r.tdsValue !== null && r.tdsValue !== undefined
-        );
-
-        const latestMoisture = readings.find(
-            r => r.moistureValue !== null && r.moistureValue !== undefined
-        );
-
-        /* WATER LEVEL */
+        const latest = sortedReadings[0];
+        document.getElementById("lastSeen").textContent =
+        formatDate(latest.recordedAt);
+        const water = Number(latest.waterLevel ?? 0);
+        const tds = Number(latest.tdsValue ?? 0);
 
         document.getElementById("waterLevel").textContent =
-            latestWater
-                ? Number(latestWater.waterLevel).toFixed(1)
-                : "--";
-
-        /* TDS */
-
-        document.getElementById("tdsValue").textContent =
-            latestTds
-                ? Number(latestTds.tdsValue).toFixed(0)
-                : "--";
-
-        /* HW-038 */
-
-        document.getElementById("moistureValue").textContent =
-            latestMoisture
-                ? Number(latestMoisture.moistureValue).toFixed(0)
-                : "--";
-
-        /* HERO DISPLAY */
+            water.toFixed(1);
 
         document.getElementById("heroWaterLevel").textContent =
-            latestMoisture
-                ? Number(latestMoisture.moistureValue).toFixed(0)
-                : "--";
+            water.toFixed(1) + "%";
 
-        drawChart(readings);
+        document.getElementById("tdsValue").textContent =
+            tds.toFixed(0);
+
+        drawChart(sortedReadings);
+
+        console.log(
+            "Dashboard updated:",
+            new Date().toLocaleTimeString(),
+            "Water:", water,
+            "TDS:", tds
+        );
 
     } catch (error) {
-
         console.error("Sensor reading error:", error);
     }
 }
 
-/* WATER LEVEL CHART */
-
+/* DRAW / UPDATE CHART */
 function drawChart(readings) {
 
     const ordered = [...readings].reverse();
 
-    const waterReadings = ordered.filter(
-        r => r.waterLevel !== null && r.waterLevel !== undefined
+    const labels = ordered.map(r =>
+        new Date(r.recordedAt).toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        })
     );
 
-    const labels = waterReadings.map(r => {
-
-        const date = new Date(r.recordedAt);
-
-        return isNaN(date.getTime())
-            ? "--"
-            : date.toLocaleTimeString("en-IN", {
-                hour: "2-digit",
-                minute: "2-digit"
-            });
-    });
-
-    const waterData = waterReadings.map(
-        r => Number(r.waterLevel)
+    const waterData = ordered.map(r =>
+        Number(r.waterLevel ?? 0)
     );
 
     const canvas = document.getElementById("waterChart");
 
-    if (waterChart) {
-        waterChart.destroy();
-    }
+    if (!waterChart) {
 
-    waterChart = new Chart(canvas, {
+        waterChart = new Chart(canvas, {
+            type: "line",
 
-        type: "line",
-
-        data: {
-
-            labels: labels,
-
-            datasets: [{
-
-                label: "Water Level (%)",
-
-                data: waterData,
-
-                borderColor: "#7ccf4e",
-                backgroundColor: "rgba(124,207,78,0.15)",
-
-                borderWidth: 2,
-                fill: true,
-                tension: .42,
-
-                pointRadius: 4,
-                pointHoverRadius: 6,
-
-                pointBackgroundColor: "#7ccf4e",
-                pointBorderColor: "#0b2e1a"
-
-            }]
-        },
-
-        options: {
-
-            responsive: true,
-            maintainAspectRatio: false,
-
-            interaction: {
-                intersect: false,
-                mode: "index"
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Water Level (%)",
+                    data: waterData,
+                    borderColor: "#7ccf4e",
+                    backgroundColor: "rgba(124,207,78,0.15)",
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.42,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: "#7ccf4e",
+                    pointBorderColor: "#0b2e1a"
+                }]
             },
 
-            plugins: {
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
 
-                legend: {
-                    labels: {
-                        color: "#4a6b55",
-                        font: {
-                            size: 11,
-                            family: "Inter",
-                            weight: "600"
-                        }
-                    }
-                }
-            },
+                animation: false,
 
-            scales: {
+                interaction: {
+                    intersect: false,
+                    mode: "index"
+                },
 
-                x: {
-                    grid: {
-                        display: false
-                    },
-                    ticks: {
-                        color: "#7a9a88",
-                        font: {
-                            size: 10,
-                            family: "Inter"
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#4a6b55",
+                            font: {
+                                size: 11,
+                                family: "Inter",
+                                weight: "600"
+                            }
                         }
                     }
                 },
 
-                y: {
-                    min: 0,
-                    max: 100,
-                    grid: {
-                        color: "rgba(212,229,218,0.4)"
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            color: "#7a9a88",
+                            font: {
+                                size: 10,
+                                family: "Inter"
+                            }
+                        }
                     },
-                    ticks: {
-                        color: "#7a9a88",
-                        font: {
-                            size: 10,
-                            family: "Inter"
+
+                    y: {
+                        min: 0,
+                        max: 100,
+                        grid: {
+                            color: "rgba(212,229,218,0.4)"
+                        },
+                        ticks: {
+                            color: "#7a9a88",
+                            font: {
+                                size: 10,
+                                family: "Inter"
+                            }
                         }
                     }
                 }
             }
-        }
-    });
+        });
+
+    } else {
+
+        waterChart.data.labels = labels;
+        waterChart.data.datasets[0].data = waterData;
+
+        waterChart.update("none");
+    }
 }
 
 /* LOAD ALERTS */
-
 async function loadAlerts(deviceId) {
 
     const container = document.getElementById("alertContainer");
 
     try {
 
-        const response = await fetch(
+        const response = await fetchFresh(
             `${API}/api/iot-alerts/device/${deviceId}`
         );
-
-        if (!response.ok) {
-            throw new Error("Alert API failed");
-        }
 
         const alerts = await response.json();
 
         if (!alerts.length) {
-
-            container.innerHTML = `
-                <div class="loading">
-                    ✓ No water-system events recorded.
-                </div>
-            `;
-
+            container.innerHTML =
+                `<div class="loading">✓ No water-system events recorded.</div>`;
             return;
         }
 
         container.innerHTML = alerts.slice(0, 5).map(alert => `
-
             <div class="alert-item">
 
                 <div class="alert-icon">⚠️</div>
@@ -1266,7 +1079,6 @@ async function loadAlerts(deviceId) {
                 <div class="alert-info">
 
                     <div class="alert-top">
-
                         <span class="alert-type">
                             ${escapeHtml(alert.alertType || "WATER EVENT")}
                         </span>
@@ -1274,7 +1086,6 @@ async function loadAlerts(deviceId) {
                         <span class="alert-badge">
                             ${escapeHtml(alert.status || "UNKNOWN")}
                         </span>
-
                     </div>
 
                     <div class="alert-message">
@@ -1282,46 +1093,32 @@ async function loadAlerts(deviceId) {
                     </div>
 
                     <div class="alert-meta">
-
-                        Reading: ${escapeHtml(alert.readingValue ?? "--")}
-
-                        • Threshold: ${escapeHtml(alert.thresholdValue ?? "--")}
-
+                        Reading: ${alert.readingValue ?? "--"}
+                        • Threshold: ${alert.thresholdValue ?? "--"}
                         • ${formatDate(alert.createdAt)}
-
                     </div>
 
                 </div>
-
             </div>
-
         `).join("");
 
     } catch (error) {
 
-        console.error("Alert loading error:", error);
+        console.error("Alert error:", error);
 
-        container.innerHTML = `
-            <div class="error">
-                Unable to load water-system events.
-            </div>
-        `;
+        container.innerHTML =
+            `<div class="error">Unable to load water-system events.</div>`;
     }
 }
 
 /* LOAD THRESHOLDS */
-
 async function loadThresholds(deviceId) {
 
     try {
 
-        const response = await fetch(
+        const response = await fetchFresh(
             `${API}/api/sensor-thresholds/device/${deviceId}`
         );
-
-        if (!response.ok) {
-            throw new Error("Threshold API failed");
-        }
 
         const thresholds = await response.json();
 
@@ -1339,16 +1136,11 @@ async function loadThresholds(deviceId) {
                 `${formatThresholdValue(min)} – ${formatThresholdValue(max)} ${unit}`;
 
             if (threshold.sensorType === "WATER_LEVEL") {
+                document.querySelector("#waterLevelThreshold strong").textContent = range;
+            }
 
-                document.querySelector(
-                    "#waterLevelThreshold strong"
-                ).textContent = range;
-
-            } else if (threshold.sensorType === "TDS") {
-
-                document.querySelector(
-                    "#tdsThreshold strong"
-                ).textContent = range;
+            else if (threshold.sensorType === "TDS") {
+                document.querySelector("#tdsThreshold strong").textContent = range;
             }
 
         });
@@ -1357,23 +1149,18 @@ async function loadThresholds(deviceId) {
 
         console.error("Threshold API error:", error);
 
-        document.querySelector(
-            "#waterLevelThreshold strong"
-        ).textContent = "Unavailable";
+        document.querySelector("#waterLevelThreshold strong").textContent =
+            "Unavailable";
 
-        document.querySelector(
-            "#tdsThreshold strong"
-        ).textContent = "Unavailable";
+        document.querySelector("#tdsThreshold strong").textContent =
+            "Unavailable";
     }
 }
 
-/* FORMAT THRESHOLD VALUES */
-
+/* FORMAT THRESHOLD VALUE */
 function formatThresholdValue(value) {
 
-    if (value === null || value === undefined) {
-        return "--";
-    }
+    if (value === null || value === undefined) return "--";
 
     const number = Number(value);
 
@@ -1384,8 +1171,7 @@ function formatThresholdValue(value) {
     return number.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
 }
 
-/* HTML SECURITY */
-
+/* ESCAPE HTML */
 function escapeHtml(value) {
 
     return String(value ?? "")
@@ -1396,26 +1182,51 @@ function escapeHtml(value) {
         .replaceAll("'", "&#039;");
 }
 
-/* INITIALIZE PAGE */
-
+/* INITIALIZE DASHBOARD */
 async function initialize() {
 
     currentDeviceId = await loadDevice();
 
     await loadReadings(currentDeviceId);
+
     await loadAlerts(currentDeviceId);
+
     await loadThresholds(currentDeviceId);
-
-    /* Refresh sensor readings every 10 seconds */
-
-    setInterval(() => {
-        loadReadings(currentDeviceId);
-    }, 10000);
 }
 
-/* START */
+/* AUTOMATIC LIVE REFRESH */
+async function refreshDashboard() {
 
-initialize();
+    if (isRefreshing) return;
+
+    isRefreshing = true;
+
+    try {
+
+        await loadReadings(currentDeviceId);
+
+        await loadAlerts(currentDeviceId);
+
+    } catch (error) {
+
+        console.error("Automatic refresh error:", error);
+
+    } finally {
+
+        isRefreshing = false;
+    }
+}
+
+/* START DASHBOARD */
+async function startDashboard() {
+
+    await initialize();
+
+    // Update sensor readings and alerts every 3 seconds.
+    setInterval(refreshDashboard, 3000);
+}
+
+startDashboard();
 
 </script>
 

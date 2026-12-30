@@ -1,9 +1,9 @@
-
 package com.smartcollege.smart_college.controller;
 
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,7 +36,9 @@ public class MaintenanceScheduleController {
     @GetMapping("/date/{date}")
     public ResponseEntity<List<MaintenanceSchedule>> getSchedulesByDate(
             @PathVariable String date) {
+
         LocalDate scheduledDate = LocalDate.parse(date);
+
         return ResponseEntity.ok(
                 scheduleService.getSchedulesByDate(scheduledDate));
     }
@@ -44,6 +46,7 @@ public class MaintenanceScheduleController {
     @GetMapping("/staff/{staffId}")
     public ResponseEntity<List<MaintenanceSchedule>> getSchedulesByStaff(
             @PathVariable Integer staffId) {
+
         return ResponseEntity.ok(
                 scheduleService.getSchedulesByStaff(staffId));
     }
@@ -51,10 +54,12 @@ public class MaintenanceScheduleController {
     @GetMapping("/facility/{facilityId}")
     public ResponseEntity<List<MaintenanceSchedule>> getSchedulesByFacility(
             @PathVariable Integer facilityId) {
+
         return ResponseEntity.ok(
                 scheduleService.getSchedulesByFacility(facilityId));
     }
 
+    // Create a new cleaning schedule
     @PostMapping
     public ResponseEntity<MaintenanceSchedule> createSchedule(
             @RequestBody MaintenanceSchedule schedule) {
@@ -62,7 +67,7 @@ public class MaintenanceScheduleController {
         MaintenanceSchedule savedSchedule =
                 scheduleService.createSchedule(schedule);
 
-        return ResponseEntity.ok(savedSchedule);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(savedSchedule);
     }
 }
-

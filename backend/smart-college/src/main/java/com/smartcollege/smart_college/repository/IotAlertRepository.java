@@ -1,6 +1,7 @@
 package com.smartcollege.smart_college.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -11,5 +12,11 @@ public interface IotAlertRepository
 
     List<IotAlert> findByDeviceIdOrderByCreatedAtDesc(
             Integer deviceId
+    );
+
+    Optional<IotAlert> findFirstByDeviceIdAndAlertTypeAndStatusOrderByCreatedAtDesc(
+            Integer deviceId,
+            String alertType,
+            IotAlert.Status status
     );
 }

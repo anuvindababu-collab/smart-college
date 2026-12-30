@@ -1,4 +1,3 @@
-
 package com.smartcollege.smart_college.entity;
 
 import java.math.BigDecimal;
@@ -29,8 +28,8 @@ public class SensorReading {
     @Column(name = "tds_value", precision = 8, scale = 2)
     private BigDecimal tdsValue;
 
-    @Column(name = "moisture_value", precision = 8, scale = 2)
-    private BigDecimal moistureValue;
+    @Column(name = "turbidity_value", precision = 8, scale = 2)
+    private BigDecimal turbidityValue;
 
     @Column(name = "recorded_at")
     private LocalDateTime recordedAt;
@@ -67,12 +66,12 @@ public class SensorReading {
         this.tdsValue = tdsValue;
     }
 
-    public BigDecimal getMoistureValue() {
-        return moistureValue;
+    public BigDecimal getTurbidityValue() {
+        return turbidityValue;
     }
 
-    public void setMoistureValue(BigDecimal moistureValue) {
-        this.moistureValue = moistureValue;
+    public void setTurbidityValue(BigDecimal turbidityValue) {
+        this.turbidityValue = turbidityValue;
     }
 
     public LocalDateTime getRecordedAt() {
@@ -83,4 +82,3 @@ public class SensorReading {
         this.recordedAt = recordedAt;
     }
 }
-

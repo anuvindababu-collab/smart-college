@@ -10,7 +10,6 @@
 <style>
 /* ================= PAGE-SPECIFIC STYLES ================= */
 
-/* TOPBAR */
 .topbar {
     display: flex;
     justify-content: space-between;
@@ -67,7 +66,7 @@
     padding: 30px;
     margin-bottom: 24px;
     border-radius: var(--radius-lg);
-    background: 
+    background:
         radial-gradient(circle at 85% 15%, rgba(124, 207, 78, 0.15), transparent 30%),
         linear-gradient(135deg, var(--forest-deep), var(--forest));
     border: 1px solid rgba(124, 207, 78, 0.15);
@@ -332,7 +331,8 @@
     font-size: 20px;
 }
 
-.alert-icon.critical, .alert-icon.high {
+.alert-icon.critical,
+.alert-icon.high {
     background: var(--red-soft);
     border-color: var(--red-border);
     color: var(--red);
@@ -395,10 +395,29 @@
     border: 1px solid transparent;
 }
 
-.severity-low { color: var(--green); background: var(--green-soft); border-color: var(--green-border); }
-.severity-medium { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
-.severity-high { color: var(--red); background: var(--red-soft); border-color: var(--red-border); }
-.severity-critical { color: #a82e2e; background: #f9d4d4; border-color: #e6b3b3; }
+.severity-low {
+    color: var(--green);
+    background: var(--green-soft);
+    border-color: var(--green-border);
+}
+
+.severity-medium {
+    color: var(--amber);
+    background: var(--amber-soft);
+    border-color: var(--amber-border);
+}
+
+.severity-high {
+    color: var(--red);
+    background: var(--red-soft);
+    border-color: var(--red-border);
+}
+
+.severity-critical {
+    color: #a82e2e;
+    background: #f9d4d4;
+    border-color: #e6b3b3;
+}
 
 .status {
     display: inline-flex;
@@ -472,22 +491,54 @@
 
 /* RESPONSIVE */
 @media (max-width: 1050px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .alert-row { grid-template-columns: 48px 1fr 100px; }
-    .value-block:nth-of-type(2), .status { display: none; }
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .alert-row {
+        grid-template-columns: 48px 1fr 100px;
+    }
+
+    .value-block:nth-of-type(2),
+    .status {
+        display: none;
+    }
 }
 
 @media (max-width: 800px) {
-    .bottom-grid { grid-template-columns: 1fr; }
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 600px) {
-    .stats { grid-template-columns: 1fr; }
-    .filters { flex-wrap: wrap; }
-    .control { align-items: flex-start; flex-direction: column; }
-    .alert-row { grid-template-columns: 40px 1fr; padding: 16px 8px; }
-    .alert-icon { width: 40px; height: 40px; font-size: 16px; }
-    .alert-message { white-space: normal; }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+
+    .control {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .alert-row {
+        grid-template-columns: 40px 1fr;
+        padding: 16px 8px;
+    }
+
+    .alert-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .alert-message {
+        white-space: normal;
+    }
 }
 </style>
 </head>
@@ -498,9 +549,9 @@
 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- ================= SIDEBAR ================= -->
-
+<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
+
     <div class="brand">
         <div class="brand-mark">SC</div>
         <div>
@@ -512,43 +563,53 @@
     <div class="nav-group-label">MAIN MENU</div>
 
     <nav class="nav">
+
         <a href="admin-dashboard.html" class="nav-link">
             <span class="ic">⌂</span> Dashboard
         </a>
+
         <a href="admin-complaints.html" class="nav-link">
             <span class="ic">◈</span> Complaints
         </a>
+
         <a href="facilities.html" class="nav-link">
             <span class="ic">▦</span> Facilities
         </a>
+
         <a href="cleaning-schedule.html" class="nav-link">
             <span class="ic">◷</span> Cleaning Schedule
         </a>
+
         <a href="water-monitoring.html" class="nav-link">
             <span class="ic">💧</span> Water Monitoring
         </a>
+
         <a href="alerts.html" class="nav-link active">
             <span class="ic">!</span> Alerts
         </a>
+
         <a href="reports.html" class="nav-link">
             <span class="ic">◒</span> Reports
         </a>
+
         <a href="users.html" class="nav-link">
             <span class="ic">♙</span> Users
         </a>
+
         <div class="sidebar-footer">
             <a href="index.html" class="nav-link logout">
                 <span class="ic">🚪</span> Logout
             </a>
         </div>
+
     </nav>
 </aside>
 
-<!-- ================= MAIN ================= -->
-
+<!-- MAIN -->
 <main class="main">
 
     <div class="topbar animate-in">
+
         <div class="breadcrumb">
             Admin / <strong>Alerts</strong>
         </div>
@@ -556,242 +617,536 @@
         <div class="system-live">
             <span></span> SYSTEM LIVE
         </div>
+
     </div>
 
     <!-- HERO -->
     <section class="alert-hero animate-in animate-in-delay-1">
+
         <div class="hero-content">
+
             <div class="alert-label">
                 <span class="alert-pulse"></span>
                 CAMPUS ALERT CENTER
             </div>
+
             <h1>Alert Command Center</h1>
-            <p>Monitor, review and track alerts generated by campus IoT systems.</p>
+
+            <p>
+                Monitor, review and track alerts generated by campus IoT systems.
+            </p>
+
         </div>
+
     </section>
 
-    <!-- STATS -->
+    <!-- STATISTICS -->
     <section class="stats animate-in animate-in-delay-2">
+
         <div class="stat">
             <div class="stat-label">Total Alerts</div>
             <div class="stat-value" id="totalAlerts">0</div>
         </div>
+
         <div class="stat stat-red">
             <div class="stat-label">Active Alerts</div>
             <div class="stat-value" id="activeAlerts">0</div>
         </div>
+
         <div class="stat stat-orange">
             <div class="stat-label">Acknowledged</div>
             <div class="stat-value" id="ackAlerts">0</div>
         </div>
+
         <div class="stat stat-green">
             <div class="stat-label">Resolved</div>
             <div class="stat-value" id="resolvedAlerts">0</div>
         </div>
+
     </section>
 
-    <!-- CONTROL -->
+    <!-- FILTERS -->
     <div class="control animate-in animate-in-delay-3">
+
         <div class="filters">
-            <button class="filter active" onclick="filterAlerts('ALL', this)">ALL</button>
-            <button class="filter" onclick="filterAlerts('ACTIVE', this)">ACTIVE</button>
-            <button class="filter" onclick="filterAlerts('ACKNOWLEDGED', this)">ACKNOWLEDGED</button>
-            <button class="filter" onclick="filterAlerts('RESOLVED', this)">RESOLVED</button>
+
+            <button class="filter active"
+                    onclick="filterAlerts('ALL', this)">
+                ALL
+            </button>
+
+            <button class="filter"
+                    onclick="filterAlerts('ACTIVE', this)">
+                ACTIVE
+            </button>
+
+            <button class="filter"
+                    onclick="filterAlerts('ACKNOWLEDGED', this)">
+                ACKNOWLEDGED
+            </button>
+
+            <button class="filter"
+                    onclick="filterAlerts('RESOLVED', this)">
+                RESOLVED
+            </button>
+
         </div>
-        <button class="refresh" onclick="loadAlerts()">↻ Refresh</button>
+
+        <button class="refresh" onclick="loadAlerts()">
+            ↻ Refresh
+        </button>
+
     </div>
 
     <!-- ALERT CONSOLE -->
     <section class="console animate-in animate-in-delay-3">
+
         <div class="console-head">
+
             <div>
                 <div class="console-title">Alert Feed</div>
-                <div class="console-sub">Real-time campus monitoring events</div>
+                <div class="console-sub">
+                    Real-time campus monitoring events
+                </div>
             </div>
-            <div class="count" id="alertCount">0 EVENTS</div>
+
+            <div class="count" id="alertCount">
+                0 EVENTS
+            </div>
+
         </div>
 
         <div class="alert-list" id="alertList">
-            <div style="padding:45px; text-align:center; color:var(--text-muted); font-size:12px;">Loading alerts...</div>
+
+            <div style="padding:45px;text-align:center;color:var(--text-muted);font-size:12px;">
+                Loading alerts...
+            </div>
+
         </div>
+
     </section>
 
-    <!-- BOTTOM -->
+    <!-- BOTTOM INFORMATION -->
     <section class="bottom-grid animate-in animate-in-delay-3">
+
         <div class="info-panel">
+
             <div class="info-title">Alert Monitoring</div>
+
             <div class="info-item">
                 <span class="info-name">Monitoring Service</span>
                 <span class="info-value online">ONLINE</span>
             </div>
+
             <div class="info-item">
                 <span class="info-name">IoT Connection</span>
                 <span class="info-value online">CONNECTED</span>
             </div>
+
             <div class="info-item">
                 <span class="info-name">Alert Processing</span>
                 <span class="info-value online">ACTIVE</span>
             </div>
+
         </div>
 
         <div class="info-panel">
+
             <div class="info-title">Severity Guide</div>
+
             <div class="info-item">
                 <span class="info-name">Critical</span>
-                <span class="info-value" style="color:var(--red)">Immediate attention</span>
+                <span class="info-value" style="color:var(--red)">
+                    Immediate attention
+                </span>
             </div>
+
             <div class="info-item">
                 <span class="info-name">High</span>
-                <span class="info-value" style="color:var(--amber)">Priority attention</span>
+                <span class="info-value" style="color:var(--amber)">
+                    Priority attention
+                </span>
             </div>
+
             <div class="info-item">
                 <span class="info-name">Medium / Low</span>
-                <span class="info-value warning">Monitor</span>
+                <span class="info-value warning">
+                    Monitor
+                </span>
             </div>
+
         </div>
+
     </section>
 
 </main>
 
 <script>
-    /* MOBILE SIDEBAR */
-    const sidebarToggle = document.getElementById('sidebarToggle');
-    const sidebar = document.getElementById('sidebar');
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
-    if (sidebarToggle) {
-        sidebarToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('open');
-            sidebarOverlay.classList.toggle('active');
-        });
-    }
-    if (sidebarOverlay) {
-        sidebarOverlay.addEventListener('click', () => {
-            sidebar.classList.remove('open');
-            sidebarOverlay.classList.remove('active');
-        });
-    }
 
-    const API = "http://localhost:8080";
-    let allAlerts = [];
-    let currentFilter = "ALL";
+/* ================= MOBILE SIDEBAR ================= */
 
-    /* ================= LOAD ALERTS ================= */
-    async function loadAlerts(){
-        try{
-            const response = await fetch(API + "/api/iot-alerts");
-            if(!response.ok) throw new Error("Unable to load alerts");
-            allAlerts = await response.json();
-            updateStats();
-            renderAlerts();
-        } catch(error){
-            console.error("Alert loading error:", error);
-            document.getElementById("alertList").innerHTML = `
-                <div style="padding:45px; text-align:center; color:var(--red); font-size:12px;">
-                    Unable to connect to alert service.
-                </div>
-            `;
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebar = document.getElementById('sidebar');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+if (sidebarToggle) {
+
+    sidebarToggle.addEventListener('click', () => {
+
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('active');
+
+    });
+
+}
+
+if (sidebarOverlay) {
+
+    sidebarOverlay.addEventListener('click', () => {
+
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('active');
+
+    });
+
+}
+
+
+/* ================= API CONFIGURATION ================= */
+
+const API = "http://localhost:8080";
+
+let allAlerts = [];
+let currentFilter = "ALL";
+let isLoading = false;
+
+
+/* ================= LOAD ALERTS ================= */
+
+async function loadAlerts() {
+
+    if (isLoading) return;
+
+    isLoading = true;
+
+    try {
+
+        const response = await fetch(API + "/api/iot-alerts");
+
+        if (!response.ok) {
+            throw new Error("Unable to load alerts");
         }
-    }
 
-    /* ================= STATS ================= */
-    function updateStats(){
-        document.getElementById("totalAlerts").textContent = allAlerts.length;
-        document.getElementById("activeAlerts").textContent = allAlerts.filter(a => String(a.status).toUpperCase() === "ACTIVE").length;
-        document.getElementById("ackAlerts").textContent = allAlerts.filter(a => String(a.status).toUpperCase() === "ACKNOWLEDGED").length;
-        document.getElementById("resolvedAlerts").textContent = allAlerts.filter(a => String(a.status).toUpperCase() === "RESOLVED").length;
-    }
+        const data = await response.json();
 
-    /* ================= FILTER ================= */
-    function filterAlerts(filter, button){
-        currentFilter = filter;
-        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
-        button.classList.add("active");
+        allAlerts = Array.isArray(data) ? data : [];
+
+        // Latest alerts first
+        allAlerts.sort((a, b) => {
+
+            const dateA = new Date(
+                a.createdAt ||
+                a.alertTime ||
+                a.triggeredAt ||
+                a.recordedAt ||
+                0
+            ).getTime();
+
+            const dateB = new Date(
+                b.createdAt ||
+                b.alertTime ||
+                b.triggeredAt ||
+                b.recordedAt ||
+                0
+            ).getTime();
+
+            if (dateA && dateB && dateA !== dateB) {
+                return dateB - dateA;
+            }
+
+            return (b.alertId || 0) - (a.alertId || 0);
+
+        });
+
+        updateStats();
         renderAlerts();
-    }
 
-    /* ================= RENDER ================= */
-    function renderAlerts(){
-        let alerts = [...allAlerts];
-        if(currentFilter !== "ALL"){
-            alerts = alerts.filter(alert => String(alert.status).toUpperCase() === currentFilter);
-        }
+    } catch (error) {
 
-        document.getElementById("alertCount").textContent = alerts.length + " EVENTS";
-        const container = document.getElementById("alertList");
+        console.error("Alert loading error:", error);
 
-        if(!alerts.length){
-            container.innerHTML = `
-                <div style="padding:50px; text-align:center; color:var(--text-muted); font-size:12px;">
-                    No alerts found for this filter.
-                </div>
-            `;
-            return;
-        }
-
-        container.innerHTML = alerts.map(createAlertHTML).join("");
-    }
-
-    /* ================= ALERT HTML ================= */
-    function createAlertHTML(alert){
-        const type = String(alert.alertType || alert.type || "SYSTEM").toUpperCase();
-        const message = alert.alertMessage || alert.message || "Monitoring alert generated.";
-        const severity = String(alert.severity || "MEDIUM").toUpperCase();
-        const status = String(alert.status || "ACTIVE").toUpperCase();
-        const reading = alert.readingValue ?? alert.reading ?? "-";
-        const threshold = alert.thresholdValue ?? alert.threshold ?? "-";
-        const device = alert.device?.deviceName || alert.deviceName || "IoT Device";
-        
-        let iconClass = "";
-        let icon = "⚠";
-        if (severity === "CRITICAL" || severity === "HIGH") {
-            iconClass = "critical";
-            icon = "!";
-        }
-
-        let statusClass = "status-acknowledged";
-        if (status === "ACTIVE") statusClass = "status-active";
-        if (status === "RESOLVED") statusClass = "status-resolved";
-
-        return `
-            <div class="alert-row">
-                <div class="alert-icon ${iconClass}">
-                    ${icon}
-                </div>
-
-                <div class="alert-main">
-                    <div class="alert-type">${escapeHtml(type)}</div>
-                    <div class="alert-message">${escapeHtml(message)}</div>
-                    <div class="alert-device">Device: ${escapeHtml(device)}</div>
-                </div>
-
-                <div class="value-block">
-                    <div class="value-label">Reading</div>
-                    <div class="value">${escapeHtml(reading)}</div>
-                </div>
-
-                <div class="value-block">
-                    <div class="value-label">Threshold</div>
-                    <div class="value">${escapeHtml(threshold)}</div>
-                </div>
-
-                <div>
-                    <div class="severity severity-${severity.toLowerCase()}">${escapeHtml(severity)}</div>
-                    <div class="status ${statusClass}">
-                        <span class="status-dot"></span>
-                        ${escapeHtml(status)}
-                    </div>
-                </div>
+        document.getElementById("alertList").innerHTML = `
+            <div style="padding:45px;text-align:center;color:var(--red);font-size:12px;">
+                Unable to connect to alert service.
+                <br><br>
+                Please check whether the backend is running.
             </div>
         `;
+
+    } finally {
+
+        isLoading = false;
+
     }
 
-    /* ================= ESCAPE HTML ================= */
-    function escapeHtml(value){
-        return String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+
+/* ================= UPDATE STATISTICS ================= */
+
+function updateStats() {
+
+    const total = allAlerts.length;
+
+    const active = allAlerts.filter(alert =>
+        String(alert.status).toUpperCase() === "ACTIVE"
+    ).length;
+
+    const acknowledged = allAlerts.filter(alert =>
+        String(alert.status).toUpperCase() === "ACKNOWLEDGED"
+    ).length;
+
+    const resolved = allAlerts.filter(alert =>
+        String(alert.status).toUpperCase() === "RESOLVED"
+    ).length;
+
+    document.getElementById("totalAlerts").textContent = total;
+
+    document.getElementById("activeAlerts").textContent = active;
+
+    document.getElementById("ackAlerts").textContent = acknowledged;
+
+    document.getElementById("resolvedAlerts").textContent = resolved;
+
+}
+
+
+/* ================= FILTER ALERTS ================= */
+
+function filterAlerts(filter, button) {
+
+    currentFilter = filter;
+
+    document.querySelectorAll(".filter").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderAlerts();
+
+}
+
+
+/* ================= RENDER ALERTS ================= */
+
+function renderAlerts() {
+
+    let alerts = [...allAlerts];
+
+    if (currentFilter !== "ALL") {
+
+        alerts = alerts.filter(alert =>
+            String(alert.status).toUpperCase() === currentFilter
+        );
+
     }
 
-    /* ================= START ================= */
+    document.getElementById("alertCount").textContent =
+        alerts.length + " EVENTS";
+
+    const container = document.getElementById("alertList");
+
+    if (!alerts.length) {
+
+        container.innerHTML = `
+            <div style="padding:50px;text-align:center;color:var(--text-muted);font-size:12px;">
+                No alerts found for this filter.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML = alerts.map(createAlertHTML).join("");
+
+}
+
+
+/* ================= CREATE ALERT HTML ================= */
+
+function createAlertHTML(alert) {
+
+    const type = alert.alertType || alert.type || "SYSTEM";
+
+    const message =
+        alert.alertMessage ||
+        alert.message ||
+        "Monitoring alert generated.";
+
+    const severity =
+        String(alert.severity || "MEDIUM").toUpperCase();
+
+    const status =
+        String(alert.status || "ACTIVE").toUpperCase();
+
+    const reading =
+        alert.readingValue ??
+        alert.reading ??
+        "-";
+
+    const threshold =
+        alert.thresholdValue ??
+        alert.threshold ??
+        "-";
+
+    const device =
+        alert.device?.deviceName ||
+        alert.deviceName ||
+        ("Device ID: " + (alert.deviceId ?? "-"));
+
+    const dateValue =
+        alert.createdAt ||
+        alert.alertTime ||
+        alert.triggeredAt ||
+        alert.recordedAt;
+
+    const dateText = dateValue
+        ? new Date(dateValue).toLocaleString()
+        : "Time unavailable";
+
+
+    let iconClass = "";
+    let icon = "⚠";
+
+    if (severity === "CRITICAL" || severity === "HIGH") {
+
+        iconClass = "critical";
+        icon = "!";
+
+    }
+
+
+    let statusClass = "status-acknowledged";
+
+    if (status === "ACTIVE") {
+        statusClass = "status-active";
+    }
+
+    if (status === "RESOLVED") {
+        statusClass = "status-resolved";
+    }
+
+
+    return `
+
+        <div class="alert-row">
+
+            <div class="alert-icon ${iconClass}">
+                ${icon}
+            </div>
+
+            <div class="alert-main">
+
+                <div class="alert-type">
+                    ${escapeHtml(type)}
+                </div>
+
+                <div class="alert-message">
+                    ${escapeHtml(message)}
+                </div>
+
+                <div class="alert-device">
+                    Device: ${escapeHtml(device)}
+                </div>
+
+                <div class="alert-device">
+                    ${escapeHtml(dateText)}
+                </div>
+
+            </div>
+
+
+            <div class="value-block">
+
+                <div class="value-label">
+                    Reading
+                </div>
+
+                <div class="value">
+                    ${escapeHtml(reading)}
+                </div>
+
+            </div>
+
+
+            <div class="value-block">
+
+                <div class="value-label">
+                    Threshold
+                </div>
+
+                <div class="value">
+                    ${escapeHtml(threshold)}
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <div class="severity severity-${severity.toLowerCase()}">
+                    ${escapeHtml(severity)}
+                </div>
+
+                <div class="status ${statusClass}">
+
+                    <span class="status-dot"></span>
+
+                    ${escapeHtml(status)}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* ================= ESCAPE HTML ================= */
+
+function escapeHtml(value) {
+
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+}
+
+
+/* ================= INITIAL LOAD ================= */
+
+loadAlerts();
+
+
+/* ================= AUTO REFRESH ================= */
+
+// Refresh alerts every 3 seconds
+
+setInterval(() => {
+
     loadAlerts();
+
+}, 3000);
+
+
 </script>
 
 </body>
